@@ -1,6 +1,6 @@
 {
   "name": "socialbatchapi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "JavaScript client and stdio MCP bridge for SocialBatchAPI: public posts, profiles, comments and search from TikTok, Instagram, YouTube, X, Douyin, RedNote, Bilibili, Weibo and more. From $0.005 per post.",
   "type": "module",
   "main": "./index.js",
