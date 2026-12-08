@@ -4,11 +4,11 @@ Python client for [SocialBatchAPI](https://socialbatchapi.com) (Social Batch API
 
 ## Install
 
-Not on PyPI yet. Install from GitHub:
-
 ```bash
-pip install "socialbatchapi @ git+https://github.com/mcncarl/socialbatchapi#subdirectory=python"
+pip install socialbatchapi
 ```
+
+Get an API key at [socialbatchapi.com/dashboard](https://socialbatchapi.com/dashboard) (eligible new accounts get $0.20 free credit) and save it as `SOCIALBATCH_API_KEY`.
 
 ## Use
 
@@ -55,6 +55,8 @@ Request errors raise `SocialBatchAPIError` with `.status`, `.code`, `.message` a
 
 ## Test
 
+From a clone of [the repository](https://github.com/mcncarl/socialbatchapi):
+
 ```bash
 cd python && python -m unittest discover -s tests -v
 ```
@@ -63,4 +65,4 @@ The offline tests use a local recorder server. Set `SOCIALBATCH_TEST_URL` and `S
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/mcncarl/socialbatchapi/blob/main/LICENSE). Source, MCP configs and an agent skill: https://github.com/mcncarl/socialbatchapi

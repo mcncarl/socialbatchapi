@@ -4,15 +4,15 @@ JavaScript client and stdio MCP bridge for [SocialBatchAPI](https://socialbatcha
 
 ## Install
 
-Not on npm yet. Clone the repository and import the file directly:
-
 ```bash
-git clone https://github.com/mcncarl/socialbatchapi.git
+npm install socialbatchapi
 ```
 
 ```js
-import { SocialBatchAPI, SocialBatchAPIError } from "./socialbatchapi/js/index.js";
+import { SocialBatchAPI, SocialBatchAPIError } from "socialbatchapi";
 ```
+
+Get an API key at [socialbatchapi.com/dashboard](https://socialbatchapi.com/dashboard) (eligible new accounts get $0.20 free credit) and save it as `SOCIALBATCH_API_KEY`.
 
 ## Use
 
@@ -51,14 +51,14 @@ Data methods accept `idempotencyKey` for safe retries; extra options are passed 
 
 ## stdio MCP bridge
 
-Most MCP clients can connect to `https://socialbatchapi.com/mcp` directly (see [../mcp/README.md](../mcp/README.md)). For a client that can only start a local command, run the bridge. It forwards JSON-RPC from stdin to the remote server and writes replies to stdout:
+Most MCP clients can connect to `https://socialbatchapi.com/mcp` directly (see [MCP setup](https://github.com/mcncarl/socialbatchapi/blob/main/mcp/README.md)). For a client that can only start a local command, run the bridge. It forwards JSON-RPC from stdin to the remote server and writes replies to stdout:
 
 ```json
 {
   "mcpServers": {
     "socialbatch": {
-      "command": "node",
-      "args": ["/path/to/socialbatchapi/js/bin/socialbatchapi-mcp.js"],
+      "command": "npx",
+      "args": ["-y", "socialbatchapi"],
       "env": { "SOCIALBATCH_API_KEY": "sb_live_YOUR_API_KEY" }
     }
   }
@@ -69,6 +69,8 @@ Without a key the client can still connect and list the tools; calling a tool ne
 
 ## Test
 
+From a clone of [the repository](https://github.com/mcncarl/socialbatchapi):
+
 ```bash
 cd js && npm test
 ```
@@ -77,4 +79,4 @@ Set `SOCIALBATCH_TEST_URL` and `SOCIALBATCH_TEST_KEY` to also run the live tests
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/mcncarl/socialbatchapi/blob/main/LICENSE). Source, MCP configs and an agent skill: https://github.com/mcncarl/socialbatchapi
