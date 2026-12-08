@@ -90,7 +90,7 @@ console.log(await sb.posts(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], { fo
 
 | 路径 | 内容 |
 |---|---|
-| [`python/`](python/) | Python 客户端，只用标准库（Python 3.8+） |
+| [`python/`](python/) | Python 客户端，只用标准库（Python 3.9+） |
 | [`js/`](js/) | JavaScript 客户端（Node 18+，无依赖）和 `socialbatchapi-mcp`：给只能启动本地命令的 MCP 客户端用的 stdio 桥 |
 | [`mcp/`](mcp/README.md) | 各家 Agent 的 MCP 接法 |
 | [`skills/socialbatch/`](skills/socialbatch/SKILL.md) | Agent Skill：告诉 Agent 什么时候、怎么调用 SocialBatchAPI |

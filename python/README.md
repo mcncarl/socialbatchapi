@@ -1,6 +1,6 @@
 # socialbatchapi (Python)
 
-Python client for [SocialBatchAPI](https://socialbatchapi.com) (Social Batch API): public posts, creator profiles, comments, keyword search and optional transcripts from 11 global and Chinese social platforms. Standard library only, Python 3.8+.
+Python client for [SocialBatchAPI](https://socialbatchapi.com) (Social Batch API): public posts, creator profiles, comments, keyword search and optional transcripts from 11 global and Chinese social platforms. Standard library only, Python 3.9+.
 
 ## Install
 

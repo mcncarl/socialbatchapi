@@ -90,7 +90,7 @@ More, including the stdio MCP bridge: [js/README.md](js/README.md).
 
 | Path | What it is |
 |---|---|
-| [`python/`](python/) | Python client, standard library only (Python 3.8+) |
+| [`python/`](python/) | Python client, standard library only (Python 3.9+) |
 | [`js/`](js/) | JavaScript client (Node 18+, no dependencies) and `socialbatchapi-mcp`, a stdio bridge for MCP clients that cannot connect to a remote server |
 | [`mcp/`](mcp/README.md) | MCP setup for each supported agent |
 | [`skills/socialbatch/`](skills/socialbatch/SKILL.md) | Agent skill that tells an agent when and how to call SocialBatchAPI |

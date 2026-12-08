@@ -7,7 +7,7 @@ name = "socialbatchapi"
 version = "0.1.0"
 description = "Python client for SocialBatchAPI: public posts, profiles, comments and search from TikTok, Instagram, YouTube, X, Douyin, RedNote, Bilibili, Weibo and more. From $0.005 per post."
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["socialbatchapi", "social media api", "public data", "tiktok api", "douyin api", "xiaohongshu api", "rednote", "mcp", "ai agents"]
