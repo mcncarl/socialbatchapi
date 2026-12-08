@@ -57,10 +57,10 @@ curl -X POST https://socialbatchapi.com/v1/quote \
 
 ### Python
 
-Not on PyPI yet. Install from this repository:
+[PyPI](https://pypi.org/project/socialbatchapi/), Python 3.9+, standard library only:
 
 ```bash
-pip install "socialbatchapi @ git+https://github.com/mcncarl/socialbatchapi#subdirectory=python"
+pip install socialbatchapi
 ```
 
 ```python
@@ -75,10 +75,14 @@ More: [python/README.md](python/README.md).
 
 ### JavaScript (Node 18+)
 
-Not on npm yet. Clone this repository and import `js/index.js` (no dependencies):
+[npm](https://www.npmjs.com/package/socialbatchapi), no dependencies:
+
+```bash
+npm install socialbatchapi
+```
 
 ```js
-import { SocialBatchAPI } from "./socialbatchapi/js/index.js";
+import { SocialBatchAPI } from "socialbatchapi";
 
 const sb = new SocialBatchAPI(); // reads SOCIALBATCH_API_KEY
 console.log(await sb.posts(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], { format: "markdown" }));

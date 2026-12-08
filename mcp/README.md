@@ -154,19 +154,21 @@ Guide: https://socialbatchapi.com/integrations/antigravity
 
 ## Clients that can only start a local command (stdio)
 
-Use the bridge in [`js/bin/socialbatchapi-mcp.js`](../js/bin/socialbatchapi-mcp.js). It forwards stdio JSON-RPC to the remote server and needs Node 18+ and no dependencies. Until the npm package is released, point the client at your clone:
+Use the bridge from the [`socialbatchapi`](https://www.npmjs.com/package/socialbatchapi) npm package ([source](../js/bin/socialbatchapi-mcp.js)). It forwards stdio JSON-RPC to the remote server and needs Node 18+ and no dependencies:
 
 ```json
 {
   "mcpServers": {
     "socialbatch": {
-      "command": "node",
-      "args": ["/path/to/socialbatchapi/js/bin/socialbatchapi-mcp.js"],
+      "command": "npx",
+      "args": ["-y", "socialbatchapi"],
       "env": { "SOCIALBATCH_API_KEY": "sb_live_YOUR_API_KEY" }
     }
   }
 }
 ```
+
+Without npm, point the client at a clone instead: `"command": "node"`, `"args": ["/path/to/socialbatchapi/js/bin/socialbatchapi-mcp.js"]`.
 
 ## First things to try
 

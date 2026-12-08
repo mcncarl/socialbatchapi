@@ -57,10 +57,10 @@ curl -X POST https://socialbatchapi.com/v1/quote \
 
 ### Python
 
-还没发到 PyPI，先从本仓库安装：
+已发布到 [PyPI](https://pypi.org/project/socialbatchapi/)，Python 3.9+，只用标准库：
 
 ```bash
-pip install "socialbatchapi @ git+https://github.com/mcncarl/socialbatchapi#subdirectory=python"
+pip install socialbatchapi
 ```
 
 ```python
@@ -75,10 +75,14 @@ print(sb.search([{"platform": "douyin", "query": "AI workflow"}], limit=10))
 
 ### JavaScript（Node 18+）
 
-还没发到 npm。先克隆本仓库，直接引入 `js/index.js`（没有依赖）：
+已发布到 [npm](https://www.npmjs.com/package/socialbatchapi)，没有依赖：
+
+```bash
+npm install socialbatchapi
+```
 
 ```js
-import { SocialBatchAPI } from "./socialbatchapi/js/index.js";
+import { SocialBatchAPI } from "socialbatchapi";
 
 const sb = new SocialBatchAPI(); // 读取环境变量 SOCIALBATCH_API_KEY
 console.log(await sb.posts(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], { format: "markdown" }));
