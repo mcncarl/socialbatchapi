@@ -1,0 +1,179 @@
+# Connect an agent to the SocialBatchAPI MCP server
+
+- Endpoint: `https://socialbatchapi.com/mcp` (Streamable HTTP)
+- Auth header: `Authorization: Bearer sb_live_YOUR_API_KEY`
+- Get a key: https://socialbatchapi.com/dashboard (eligible new accounts get $0.20 free credit)
+- Tools: `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`
+
+Without a key, a client can still connect and list the tools; calling a tool needs a key (or OAuth sign-in in clients that support it). The snippets below match the step-by-step guides on the website as of 2026-12-08. Agent apps change their config formats often, so if a snippet stops working, check the linked guide.
+
+Replace `sb_live_YOUR_API_KEY` with your key, or set `SOCIALBATCH_API_KEY` where the snippet uses it.
+
+## Claude Code
+
+```bash
+claude mcp add --transport http --scope user socialbatch https://socialbatchapi.com/mcp \
+  --header "Authorization: Bearer sb_live_YOUR_API_KEY"
+```
+
+Check with `claude mcp list`. Guide: https://socialbatchapi.com/integrations/claude-code
+
+## Codex
+
+```bash
+export SOCIALBATCH_API_KEY="sb_live_YOUR_API_KEY"
+codex mcp add socialbatch --url https://socialbatchapi.com/mcp --bearer-token-env-var SOCIALBATCH_API_KEY
+```
+
+Or in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.socialbatch]
+url = "https://socialbatchapi.com/mcp"
+bearer_token_env_var = "SOCIALBATCH_API_KEY"
+```
+
+Guide: https://socialbatchapi.com/integrations/codex
+
+## Cursor
+
+`~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project). Set `SOCIALBATCH_API_KEY` in your shell profile and restart Cursor.
+
+```json
+{
+  "mcpServers": {
+    "socialbatch": {
+      "url": "https://socialbatchapi.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:SOCIALBATCH_API_KEY}" }
+    }
+  }
+}
+```
+
+Guide: https://socialbatchapi.com/integrations/cursor
+
+## VS Code (Copilot agent mode)
+
+`~/.copilot/mcp-config.json`, or Command Palette → Chat: Open Customizations → MCP Servers → Add Server:
+
+```json
+{
+  "mcpServers": {
+    "socialbatch": {
+      "type": "http",
+      "url": "https://socialbatchapi.com/mcp",
+      "headers": { "Authorization": "Bearer ${SOCIALBATCH_API_KEY}" },
+      "tools": ["*"]
+    }
+  }
+}
+```
+
+Guide: https://socialbatchapi.com/integrations/vscode
+
+## Gemini CLI
+
+```bash
+gemini mcp add -s user --transport http \
+  --header "Authorization: Bearer sb_live_YOUR_API_KEY" socialbatch https://socialbatchapi.com/mcp
+```
+
+Or in `~/.gemini/settings.json` (use `httpUrl`; a bare `url` means the older SSE transport):
+
+```json
+{
+  "mcpServers": {
+    "socialbatch": {
+      "httpUrl": "https://socialbatchapi.com/mcp",
+      "headers": { "Authorization": "Bearer sb_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Guide: https://socialbatchapi.com/integrations/gemini-cli
+
+## Claude Desktop and claude.ai
+
+Customize → Connectors → Add → Add custom connector. Server URL: `https://socialbatchapi.com/mcp`. For sign-in choose API key, paste your key and send it as `Authorization: Bearer`. If there is no API key option, choose No sign-in and add the request header `authorization: Bearer sb_live_YOUR_API_KEY`.
+
+Fallback for older accounts, in `claude_desktop_config.json` (needs Node.js):
+
+```json
+{
+  "mcpServers": {
+    "socialbatch": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://socialbatchapi.com/mcp",
+               "--header", "Authorization:${AUTH_HEADER}", "--no-oauth"],
+      "env": { "AUTH_HEADER": "Bearer sb_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Guide: https://socialbatchapi.com/integrations/claude-desktop
+
+## Windsurf (Devin Desktop)
+
+`~/.config/devin/mcp_config.json` (`%APPDATA%\devin\mcp_config.json` on Windows). On older Windsurf builds the file is `~/.codeium/windsurf/mcp_config.json` and the address field is `serverUrl`.
+
+```json
+{
+  "mcpServers": {
+    "socialbatch": {
+      "url": "https://socialbatchapi.com/mcp",
+      "headers": { "Authorization": "Bearer sb_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Guide: https://socialbatchapi.com/integrations/windsurf
+
+## Antigravity
+
+```bash
+agy mcp add --type http -H "Authorization: Bearer sb_live_YOUR_API_KEY" socialbatch https://socialbatchapi.com/mcp
+```
+
+Or `~/.gemini/config/mcp_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "socialbatch": {
+      "serverUrl": "https://socialbatchapi.com/mcp",
+      "headers": { "Authorization": "Bearer sb_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+Guide: https://socialbatchapi.com/integrations/antigravity
+
+## Clients that can only start a local command (stdio)
+
+Use the bridge in [`js/bin/socialbatchapi-mcp.js`](../js/bin/socialbatchapi-mcp.js). It forwards stdio JSON-RPC to the remote server and needs Node 18+ and no dependencies. Until the npm package is released, point the client at your clone:
+
+```json
+{
+  "mcpServers": {
+    "socialbatch": {
+      "command": "node",
+      "args": ["/path/to/socialbatchapi/js/bin/socialbatchapi-mcp.js"],
+      "env": { "SOCIALBATCH_API_KEY": "sb_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+## First things to try
+
+- "Use SocialBatchAPI to check my balance." (free)
+- "Use SocialBatchAPI to get the TikTok profile @YOUR_HANDLE with its 10 latest posts, then tell me which post got the most views." ($0.005, one call)
+- "Use SocialBatchAPI to search Douyin and Bilibili for 'AI workflow' and summarize the top 10 results on each."
+
+## Remove it
+
+Delete the `socialbatch` entry from the client config and restart the client. To cut off every agent at once, delete the API key in the dashboard.

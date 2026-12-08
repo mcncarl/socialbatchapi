@@ -1,0 +1,26 @@
+{
+  "name": "socialbatchapi",
+  "version": "0.1.0",
+  "description": "JavaScript client and stdio MCP bridge for SocialBatchAPI: public posts, profiles, comments and search from TikTok, Instagram, YouTube, X, Douyin, RedNote, Bilibili, Weibo and more. From $0.005 per post.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "socialbatchapi": "bin/socialbatchapi-mcp.js",
+    "socialbatchapi-mcp": "bin/socialbatchapi-mcp.js"
+  },
+  "files": ["index.js", "index.d.ts", "bin/", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js" },
+  "keywords": ["socialbatchapi", "social media api", "public data", "tiktok api", "douyin api", "xiaohongshu", "rednote", "mcp", "mcp-server", "ai-agents"],
+  "homepage": "https://socialbatchapi.com",
+  "repository": { "type": "git", "url": "git+https://github.com/mcncarl/socialbatchapi.git", "directory": "js" },
+  "bugs": { "url": "https://github.com/mcncarl/socialbatchapi/issues" },
+  "license": "MIT"
+}
