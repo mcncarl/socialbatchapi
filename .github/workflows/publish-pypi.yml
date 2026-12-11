@@ -1,6 +1,6 @@
 name: Publish Python package to PyPI
 
-# Push a tag like py-v0.1.0 to publish. Uses PyPI trusted publishing (OIDC), so no API token is stored anywhere.
+# Push a tag like py-v0.2.0 to publish. Uses PyPI trusted publishing (OIDC), so no API token is stored anywhere.
 on:
   push:
     tags: ["py-v*"]
@@ -45,4 +45,13 @@ jobs:
         with:
           name: python-dist
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Publish with PEP 740 attestations
+        id: publish_attested
+        continue-on-error: true
+        uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Fallback OIDC publish when Sigstore Rekor is unavailable
+        if: steps.publish_attested.outcome == 'failure'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: false
+          skip-existing: true

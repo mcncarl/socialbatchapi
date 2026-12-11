@@ -1,6 +1,6 @@
 name: Publish JavaScript package to npm
 
-# Push a tag like js-v0.1.1 to publish. Uses npm trusted publishing (OIDC), so no npm token is stored anywhere.
+# Push a tag like js-v0.2.0 to publish. Uses npm trusted publishing (OIDC), so no npm token is stored anywhere.
 on:
   push:
     tags: ["js-v*"]
@@ -32,4 +32,8 @@ jobs:
       - name: Test
         run: npm test
       - name: Publish
-        run: npm publish --access public
+        run: |
+          if ! npm publish --access public; then
+            echo "Retrying OIDC trusted publish without Rekor provenance due to upstream transparency log error..."
+            NPM_CONFIG_PROVENANCE=false npm publish --access public
+          fi
