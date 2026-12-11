@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// stdio bridge to the SocialBatchAPI remote MCP server, for MCP clients that can only start a local
-// command. Clients that support remote (Streamable HTTP) servers should connect to
-// https://socialbatchapi.com/mcp directly instead.
+// stdio bridge to the SocialBatchAPI MCP server (https://socialbatchapi.com/mcp), for MCP clients
+// that can only start a local command. Clients that support Streamable HTTP MCP servers should
+// connect to https://socialbatchapi.com/mcp directly instead.
 //
-// Reads newline-delimited JSON-RPC messages on stdin, forwards each one to the remote server with your
+// Reads newline-delimited JSON-RPC messages on stdin, forwards each one to the MCP server with your
 // API key, and writes the replies to stdout (one JSON message per line). Logs go to stderr only.
 //
 //   SOCIALBATCH_API_KEY=sb_live_... npx -y socialbatchapi
@@ -14,7 +14,7 @@ import { createInterface } from "node:readline";
 
 const URL_ = (process.env.SOCIALBATCH_MCP_URL || "https://socialbatchapi.com/mcp").trim();
 const KEY = (process.env.SOCIALBATCH_API_KEY || "").trim();
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 
 let sessionId = null;
 let queue = Promise.resolve();
@@ -85,7 +85,7 @@ async function forward(msg) {
       /* not JSON */
     }
     if (res.status === 401) {
-      detail += KEY ? " (check that SOCIALBATCH_API_KEY is valid)" : " (set SOCIALBATCH_API_KEY; get a key at https://socialbatchapi.com/dashboard)";
+      detail += KEY ? " (check that SOCIALBATCH_API_KEY is valid)" : " (set SOCIALBATCH_API_KEY; get a key at https://socialbatchapi.com/console)";
     }
     for (const id of idsOf(msg)) errorReply(id, -32001, `HTTP ${res.status} ${detail}`);
     return;

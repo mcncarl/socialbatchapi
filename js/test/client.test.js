@@ -1,21 +1,52 @@
 // node --test test/
 // Offline tests use a fake fetch. Live tests run only when SOCIALBATCH_TEST_URL and SOCIALBATCH_TEST_KEY are set
-// (use a test account); they call free endpoints and the MCP bridge's account_balance tool only.
+// (use a test account); they call free endpoints and the MCP bridge's account_balance tool only (0 credits spent).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { SocialBatchAPI, SocialBatchAPIError } from "../index.js";
+import { PLATFORMS, SocialBatchAPI, SocialBatchAPIError, VERSION } from "../index.js";
+
+const EXPECTED_16_PLATFORMS = [
+  "tiktok",
+  "instagram",
+  "youtube",
+  "threads",
+  "facebook",
+  "x",
+  "reddit",
+  "linkedin",
+  "douyin",
+  "xiaohongshu",
+  "bilibili",
+  "weibo",
+  "wechat_channels",
+  "wechat_mp",
+  "kuaishou",
+  "zhihu",
+];
 
 function fakeFetch(reply = { status: 200, type: "application/json", body: "{\"ok\":true}" }) {
   const calls = [];
+  const queue = Array.isArray(reply) ? [...reply] : null;
   const f = async (url, init) => {
     calls.push({ url, ...init, json: init.body ? JSON.parse(init.body) : undefined });
-    return new Response(reply.body, { status: reply.status, headers: { "content-type": reply.type } });
+    const cur = queue ? queue.shift() : reply;
+    return new Response(cur.body, { status: cur.status, headers: { "content-type": cur.type } });
   };
   f.calls = calls;
   return f;
 }
+
+test("exports VERSION 0.2.0, 16 PLATFORMS, and sends 0.2.0 User-Agent", async () => {
+  assert.equal(VERSION, "0.2.0");
+  assert.equal(PLATFORMS.length, 16);
+  assert.deepEqual([...PLATFORMS], EXPECTED_16_PLATFORMS);
+  const f = fakeFetch();
+  const sb = new SocialBatchAPI({ apiKey: "sb_live_test", baseUrl: "http://x", fetch: f });
+  await sb.account();
+  assert.equal(f.calls[0].headers["User-Agent"], "socialbatchapi-js/0.2.0");
+});
 
 test("posts sends body, key and idempotency key", async () => {
   const f = fakeFetch();
@@ -28,19 +59,80 @@ test("posts sends body, key and idempotency key", async () => {
   assert.deepEqual(c.json, { urls: ["https://x.com/a/status/1"], include_transcript: true, format: "json", fields: ["id"] });
 });
 
-test("other actions build the documented bodies", async () => {
+test("other actions build documented bodies across 16 platforms", async () => {
   const f = fakeFetch();
   const sb = new SocialBatchAPI({ apiKey: "sb_live_test", baseUrl: "http://x", fetch: f });
-  await sb.profiles(["tiktok:@creator"], { limit: 5 });
-  await sb.comments(["https://youtu.be/x"], { limit: 10, sort: "latest" });
-  await sb.search([{ platform: "youtube", query: "mcp" }], { limit: 20 });
-  await sb.createBatch("post", { urls: ["https://youtu.be/x"], webhookUrl: "https://example.com/hook" });
+  await sb.profiles(["tiktok:@creator", "threads:@meta", "zhihu:creator"], { limit: 20 });
+  await sb.comments(["https://youtu.be/x"], { limit: 20, sort: "latest" });
+  await sb.search(
+    [
+      { platform: "youtube", query: "mcp" },
+      { platform: "reddit", query: "ai agents" },
+      { platform: "linkedin", query: "b2b workflow" },
+      { platform: "kuaishou", query: "short video" },
+      { platform: "zhihu", query: "llm" },
+    ],
+    { limit: 20 },
+  );
+  await sb.createBatch("post", { urls: ["https://www.xiaohongshu.com/explore/66a1b2c3"], webhookUrl: "https://example.com/hook" });
   assert.deepEqual(f.calls.map((c) => [new URL(c.url).pathname, c.json]), [
-    ["/v1/profiles", { targets: ["tiktok:@creator"], include_posts: true, format: "json", limit: 5 }],
-    ["/v1/comments", { urls: ["https://youtu.be/x"], format: "json", limit: 10, sort: "latest" }],
-    ["/v1/search", { queries: [{ platform: "youtube", query: "mcp" }], format: "json", limit: 20 }],
-    ["/v1/batches", { action: "post", urls: ["https://youtu.be/x"], webhook_url: "https://example.com/hook" }],
+    ["/v1/profiles", { targets: ["tiktok:@creator", "threads:@meta", "zhihu:creator"], include_posts: true, format: "json", limit: 20 }],
+    ["/v1/comments", { urls: ["https://youtu.be/x"], format: "json", limit: 20, sort: "latest" }],
+    [
+      "/v1/search",
+      {
+        queries: [
+          { platform: "youtube", query: "mcp" },
+          { platform: "reddit", query: "ai agents" },
+          { platform: "linkedin", query: "b2b workflow" },
+          { platform: "kuaishou", query: "short video" },
+          { platform: "zhihu", query: "llm" },
+        ],
+        format: "json",
+        limit: 20,
+      },
+    ],
+    ["/v1/batches", { action: "post", urls: ["https://www.xiaohongshu.com/explore/66a1b2c3"], webhook_url: "https://example.com/hook" }],
   ]);
+});
+
+test("waitForBatch and iterBatchItems surface charged_credits and 0-credit failed items", async () => {
+  const f = fakeFetch([
+    {
+      status: 200,
+      type: "application/json",
+      body: JSON.stringify({
+        batch: { id: "bat_10k", action: "post", status: "processing", total: 2, completed: 1, failed: 0, queued: 0, processing: 1, charged_credits: 3, charged_usd: 0.0003 },
+        items: [],
+      }),
+    },
+    {
+      status: 200,
+      type: "application/json",
+      body: JSON.stringify({
+        batch: { id: "bat_10k", action: "post", status: "completed", total: 2, completed: 1, failed: 1, queued: 0, processing: 0, charged_credits: 3, charged_usd: 0.0003 },
+        items: [],
+      }),
+    },
+    {
+      status: 200,
+      type: "application/json",
+      body: JSON.stringify({
+        batch: { id: "bat_10k", status: "completed", charged_credits: 3 },
+        items: [
+          { id: "job_1", platform: "x", status: "completed", charged_credits: 3 },
+          { id: "job_2", platform: "tiktok", status: "failed", charged_credits: 0 },
+        ],
+      }),
+    },
+  ]);
+  const sb = new SocialBatchAPI({ apiKey: "sb_live_test", baseUrl: "http://x", fetch: f });
+  const summary = await sb.waitForBatch("bat_10k", { pollMs: 5, timeoutMs: 1000 });
+  assert.equal(summary.status, "completed");
+  assert.equal(summary.charged_credits, 3);
+  const items = [];
+  for await (const item of sb.iterBatchItems("bat_10k", { pageSize: 10 })) items.push(item);
+  assert.deepEqual(items.map((i) => i.charged_credits), [3, 0]);
 });
 
 test("markdown results come back as text", async () => {
@@ -71,9 +163,12 @@ const LIVE = process.env.SOCIALBATCH_TEST_URL && process.env.SOCIALBATCH_TEST_KE
 test("live: pricing, quote, account, bad key", { skip: !LIVE }, async () => {
   const sb = new SocialBatchAPI({ apiKey: process.env.SOCIALBATCH_TEST_KEY, baseUrl: process.env.SOCIALBATCH_TEST_URL });
   const p = await sb.pricing();
-  assert.equal(p.currency, "USD");
-  assert.ok(JSON.stringify(await sb.quote("post", { urls: ["https://www.tiktok.com/@creator/video/742891034819201"] })).includes("total_usd"));
-  assert.ok("balance_usd" in (await sb.account()));
+  assert.equal(p.currency, "credits");
+  assert.equal(p.credits_per_usd, 10000);
+  assert.equal(p.platforms.length, 16);
+  const q = await sb.quote("post", { urls: ["https://www.tiktok.com/@creator/video/742891034819201"] });
+  assert.ok("estimated_total_credits" in q);
+  assert.ok("balance_credits" in (await sb.account()));
   const bad = new SocialBatchAPI({ apiKey: "sb_live_" + "0".repeat(40), baseUrl: process.env.SOCIALBATCH_TEST_URL });
   await assert.rejects(bad.account(), (e) => e.status === 401 && e.code === "invalid_api_key");
 });

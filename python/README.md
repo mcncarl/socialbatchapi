@@ -1,6 +1,22 @@
 # socialbatchapi (Python)
 
-Python client for [SocialBatchAPI](https://socialbatchapi.com) (Social Batch API): public posts, creator profiles, comments, keyword search and optional transcripts from 11 global and Chinese social platforms. Standard library only, Python 3.9+.
+Python client for [SocialBatchAPI](https://socialbatchapi.com): batch public posts, creator profiles, comments, keyword search, and optional video transcripts across 16 global and Chinese social media platforms. Standard library only, Python 3.9+.
+
+## Supported platforms (16)
+
+- **Global (8):** `tiktok`, `instagram`, `youtube`, `threads`, `facebook`, `x`, `reddit`, `linkedin`
+- **Chinese (8):** `douyin`, `xiaohongshu` (search paused), `bilibili`, `weibo`, `wechat_channels`, `wechat_mp` (paused), `kuaishou`, `zhihu`
+
+## Credit pricing (`$1 = 10,000 credits`, `1 credit = $0.0001`)
+
+- X post or profile-only: `3 credits` (`$0.0003`)
+- YouTube / Instagram / Facebook / Reddit search or post: from `5 credits` (`$0.0005`)
+- TikTok / Douyin / Bilibili post: `10 credits` (`$0.0010`)
+- List actions (`profiles` with `include_posts=True`, `comments`, `search`): billed per page of 20 items (`ceil(limit / 20)` reserved, only delivered pages charged)
+- Transcripts (`include_transcript=True` on `posts`): `+5` to `+50 credits` flat add-on when native captions exist, or `50 credits/min` speech-to-text fallback
+- Failed items in an accepted batch cost `0 credits`
+- Free trial: eligible new accounts signing in with Google at [socialbatchapi.com/console](https://socialbatchapi.com/console) receive `2,000 credits` (`$0.20`), no card required
+- Top-up tiers: `$10` (`0%` bonus), `$50` (`+3%`), `$200` (`+8%`), `$1,000` (`+12%`); prepaid credits never expire and are non-refundable except where required by law
 
 ## Install
 
@@ -8,18 +24,19 @@ Python client for [SocialBatchAPI](https://socialbatchapi.com) (Social Batch API
 pip install socialbatchapi
 ```
 
-Get an API key at [socialbatchapi.com/dashboard](https://socialbatchapi.com/dashboard) (eligible new accounts get $0.20 free credit) and save it as `SOCIALBATCH_API_KEY`.
+Get an API key at [socialbatchapi.com/console](https://socialbatchapi.com/console) and save it as `SOCIALBATCH_API_KEY`.
 
 ## Use
 
 ```python
-from socialbatchapi import SocialBatchAPI, SocialBatchAPIError
+from socialbatchapi import PLATFORMS, SocialBatchAPI, SocialBatchAPIError
 
 sb = SocialBatchAPI()  # reads SOCIALBATCH_API_KEY; or SocialBatchAPI("sb_live_...")
 
-# Free: price sheet and cost estimate (no key needed)
-sb.pricing()
-sb.quote("post", urls=["https://www.youtube.com/watch?v=M7lc1UVf-VE"])
+# Free: live 16-platform credit price sheet and zero-cost batch quote (no key needed)
+price_sheet = sb.pricing()
+estimate = sb.quote("post", urls=["https://www.youtube.com/watch?v=M7lc1UVf-VE"])
+print(estimate["estimated_total_credits"])
 
 # Posts and videos, 1–1,000 links, platforms can be mixed
 res = sb.posts(
@@ -27,31 +44,34 @@ res = sb.posts(
     include_transcript=True,
     fields=["url", "title", "stats", "transcript.text"],
 )
+print(res["batch"]["charged_credits"])
 
 # Profiles with recent posts, comments, keyword search
-sb.profiles(["tiktok:@creator", "https://www.douyin.com/user/MS4wLjABAAAAexample"], limit=10)
-sb.comments(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], limit=50, sort="popular")
+sb.profiles(["tiktok:@creator", "https://www.douyin.com/user/MS4wLjABAAAAexample"], limit=20)
+sb.comments(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], limit=40, sort="popular")
 sb.search([{"platform": "bilibili", "query": "AI workflow"}, {"platform": "x", "query": "MCP"}], limit=20)
 
 # Markdown output for LLM context
 print(sb.posts(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], format="markdown"))
 
 # Large jobs: create a batch, wait, then page through items
-created = sb.create_batch("post", urls=[...], webhook_url="https://example.com/hook")
+created = sb.create_batch("post", urls=["https://x.com/a/status/1"], webhook_url="https://example.com/hook")
 batch_id = created["batch"]["id"]  # starts with bat_
-sb.wait_for_batch(batch_id)
+summary = sb.wait_for_batch(batch_id)
+print(summary["charged_credits"])
 for item in sb.iter_batch_items(batch_id, fields=["url", "stats"]):
-    print(item)
+    print(item["charged_credits"], item)
 
-# Balance
-sb.account()
+# Credit balance (free)
+acct = sb.account()
+print(acct["available_credits"])
 ```
 
 Every data method also accepts `idempotency_key=` for safe retries and passes any extra keyword arguments through to the API.
 
 ## Errors
 
-Request errors raise `SocialBatchAPIError` with `.status`, `.code`, `.message` and the raw `.body`. Calling a paid method without a key raises before any request is sent. Item-level failures do not raise: the item comes back with `status: "failed"` and costs $0.00.
+Request errors raise `SocialBatchAPIError` with `.status`, `.code`, `.message`, and the raw `.body`. Calling a paid method without a key raises before any request is sent. Item-level failures do not raise: the item comes back with `status: "failed"` and `charged_credits: 0`.
 
 ## Test
 
@@ -61,8 +81,8 @@ From a clone of [the repository](https://github.com/mcncarl/socialbatchapi):
 cd python && python -m unittest discover -s tests -v
 ```
 
-The offline tests use a local recorder server. Set `SOCIALBATCH_TEST_URL` and `SOCIALBATCH_TEST_KEY` to also run the live tests against a server you control.
+The offline tests use a local recorder server. Set `SOCIALBATCH_TEST_URL` and `SOCIALBATCH_TEST_KEY` to also run live verification against an account you control.
 
 ## License
 
-MIT. See [LICENSE](https://github.com/mcncarl/socialbatchapi/blob/main/LICENSE). Source, MCP configs and an agent skill: https://github.com/mcncarl/socialbatchapi
+MIT. See [LICENSE](https://github.com/mcncarl/socialbatchapi/blob/main/LICENSE). Source, MCP server configs, and agent skill: https://github.com/mcncarl/socialbatchapi

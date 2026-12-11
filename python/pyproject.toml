@@ -4,13 +4,32 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "socialbatchapi"
-version = "0.1.0"
-description = "Python client for SocialBatchAPI: public posts, profiles, comments and search from TikTok, Instagram, YouTube, X, Douyin, RedNote, Bilibili, Weibo and more. From $0.005 per post."
+version = "0.2.0"
+description = "Python client for SocialBatchAPI: batch public posts, profiles, comments, search and transcripts across 16 social platforms ($1 = 10,000 credits, from 3 credits/post)."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
-keywords = ["socialbatchapi", "social media api", "public data", "tiktok api", "douyin api", "xiaohongshu api", "rednote", "mcp", "ai agents"]
+keywords = [
+    "socialbatchapi",
+    "social media api",
+    "public data",
+    "tiktok api",
+    "instagram api",
+    "youtube api",
+    "threads api",
+    "x api",
+    "reddit api",
+    "linkedin api",
+    "douyin api",
+    "xiaohongshu api",
+    "bilibili api",
+    "weibo api",
+    "kuaishou api",
+    "zhihu api",
+    "mcp",
+    "ai agents",
+]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -21,6 +40,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://socialbatchapi.com"
+Console = "https://socialbatchapi.com/console"
 Documentation = "https://socialbatchapi.com/docs"
 Pricing = "https://socialbatchapi.com/pricing"
 Source = "https://github.com/mcncarl/socialbatchapi"

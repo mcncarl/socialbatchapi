@@ -1,9 +1,15 @@
 """A small, dependency-free client for the SocialBatchAPI REST API.
 
+Covers all 16 supported social media platforms (8 global: tiktok, instagram, youtube,
+threads, facebook, x, reddit, linkedin; 8 Chinese: douyin, xiaohongshu, bilibili, weibo,
+wechat_channels, wechat_mp, kuaishou, zhihu) with prepaid credit billing ($1 = 10,000
+credits, 1 credit = $0.0001).
+
 Every method returns the parsed JSON body (a dict), or text for the markdown / jsonl / csv
-formats. Errors raise SocialBatchAPIError with the HTTP status, the error code and message
-the API returned. Nothing here retries a paid request on its own: pass an idempotency_key
-if you want to retry safely after a timeout.
+formats. JSON batch and item payloads report both `charged_credits` (integer credits) and
+`charged_usd`. Errors raise SocialBatchAPIError with the HTTP status, the error code, and
+the message returned by the API. Nothing here retries a paid request on its own: pass an
+`idempotency_key` if you want to retry safely after a timeout.
 """
 from __future__ import annotations
 
@@ -13,13 +19,53 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any, Iterator, Mapping, Optional, Sequence, Union
+from typing import Any, Dict, Iterator, Literal, Mapping, Optional, Sequence, Tuple, Union
 
 DEFAULT_BASE_URL = "https://socialbatchapi.com"
-_USER_AGENT = "socialbatchapi-python/0.1.0"
+_USER_AGENT = "socialbatchapi-python/0.2.0"
 _TEXT_FORMATS = ("markdown", "jsonl", "csv")
 _DONE = ("completed", "failed", "cancelled")
 
+Platform = Literal[
+    "tiktok",
+    "instagram",
+    "youtube",
+    "threads",
+    "facebook",
+    "x",
+    "reddit",
+    "linkedin",
+    "douyin",
+    "xiaohongshu",
+    "bilibili",
+    "weibo",
+    "wechat_channels",
+    "wechat_mp",
+    "kuaishou",
+    "zhihu",
+]
+
+PLATFORMS: Tuple[Platform, ...] = (
+    "tiktok",
+    "instagram",
+    "youtube",
+    "threads",
+    "facebook",
+    "x",
+    "reddit",
+    "linkedin",
+    "douyin",
+    "xiaohongshu",
+    "bilibili",
+    "weibo",
+    "wechat_channels",
+    "wechat_mp",
+    "kuaishou",
+    "zhihu",
+)
+
+Action = Literal["post", "profile", "comments", "search"]
+Format = Literal["json", "markdown", "jsonl", "csv"]
 Query = Union[str, Mapping[str, Any]]
 
 
@@ -41,7 +87,11 @@ class SocialBatchAPIError(Exception):
 
 
 class SocialBatchAPI:
-    """Client for https://socialbatchapi.com.
+    """Client for https://socialbatchapi.com across 16 global and Chinese social platforms.
+
+    Billing uses prepaid credits ($1 = 10,000 credits, 1 credit = $0.0001). Batch responses
+    include `batch["charged_credits"]` and per-item `charged_credits` (0 credits for failed
+    items in an accepted batch).
 
     api_key:  an `sb_live_...` key. Defaults to the SOCIALBATCH_API_KEY environment variable.
               Only quote() and pricing() work without a key.
@@ -49,40 +99,84 @@ class SocialBatchAPI:
     timeout:  seconds to wait for one HTTP response (requests that wait for results can take a while).
     """
 
-    def __init__(self, api_key: Optional[str] = None, *, base_url: str = DEFAULT_BASE_URL, timeout: float = 120.0):
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        *,
+        base_url: str = DEFAULT_BASE_URL,
+        timeout: float = 120.0,
+    ):
         self.api_key = (api_key if api_key is not None else os.environ.get("SOCIALBATCH_API_KEY", "")).strip()
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 
     # ---------- data ----------
 
-    def posts(self, urls: Sequence[str], *, include_transcript: bool = False, format: str = "json",
-              fields: Optional[Sequence[str]] = None, wait: Optional[bool] = None,
-              idempotency_key: Optional[str] = None, **extra: Any) -> Any:
-        """Public post details (1–1,000 links, platforms can be mixed). From $0.005 per post.
+    def posts(
+        self,
+        urls: Sequence[str],
+        *,
+        include_transcript: bool = False,
+        format: str = "json",
+        fields: Optional[Sequence[str]] = None,
+        wait: Optional[bool] = None,
+        idempotency_key: Optional[str] = None,
+        **extra: Any,
+    ) -> Any:
+        """Fetch public post or video details (1–1,000 links, any mix of supported platforms).
 
-        include_transcript=True adds what is said in each video: +$0.005 when captions exist,
-        otherwise $0.005 per minute of speech-to-text.
+        Priced from 3 credits per post (X: 3 credits; Instagram/Facebook: 5 credits;
+        TikTok/YouTube/Reddit/Bilibili/Douyin: 10 credits; see `pricing()` for all 16 platforms).
+        `include_transcript=True` adds each video's transcript: +5 to +50 credits when native
+        captions exist, or 50 credits/min when speech-to-text fallback runs.
+
+        In `format="json"`, returns `{"batch": {..., "charged_credits": int, "charged_usd": float},
+        "items": [{..., "charged_credits": int, "result": {...}}]}`.
         """
         body = {"urls": list(urls), "include_transcript": include_transcript, "format": format, **extra}
         return self._post_action("/v1/posts", body, fields, wait, idempotency_key)
 
-    def profiles(self, targets: Sequence[str], *, include_posts: bool = True, limit: Optional[int] = None,
-                 format: str = "json", fields: Optional[Sequence[str]] = None, wait: Optional[bool] = None,
-                 idempotency_key: Optional[str] = None, **extra: Any) -> Any:
-        """Public creator profiles, optionally with recent posts (1–100 targets).
+    def profiles(
+        self,
+        targets: Sequence[str],
+        *,
+        include_posts: bool = True,
+        limit: Optional[int] = None,
+        format: str = "json",
+        fields: Optional[Sequence[str]] = None,
+        wait: Optional[bool] = None,
+        idempotency_key: Optional[str] = None,
+        **extra: Any,
+    ) -> Any:
+        """Fetch public creator profiles, optionally with recent posts (1–100 targets).
 
-        A target is a profile URL or `platform:handle`, e.g. "tiktok:@creator".
+        A target is a profile URL or `platform:handle` (e.g. `"tiktok:@creator"`, `"x:@handle"`).
+        `include_posts=False` is billed per profile (from 3 credits on X); `include_posts=True`
+        is billed per delivered page of 20 posts (`limit` default 20, max 50).
+        JSON responses report `batch["charged_credits"]` and per-item `charged_credits`.
         """
         body = {"targets": list(targets), "include_posts": include_posts, "format": format, **extra}
         if limit is not None:
             body["limit"] = limit
         return self._post_action("/v1/profiles", body, fields, wait, idempotency_key)
 
-    def comments(self, urls: Sequence[str], *, limit: Optional[int] = None, sort: Optional[str] = None,
-                 format: str = "json", fields: Optional[Sequence[str]] = None, wait: Optional[bool] = None,
-                 idempotency_key: Optional[str] = None, **extra: Any) -> Any:
-        """Public comments on posts. sort: "popular" everywhere, "latest" where the platform offers it."""
+    def comments(
+        self,
+        urls: Sequence[str],
+        *,
+        limit: Optional[int] = None,
+        sort: Optional[str] = None,
+        format: str = "json",
+        fields: Optional[Sequence[str]] = None,
+        wait: Optional[bool] = None,
+        idempotency_key: Optional[str] = None,
+        **extra: Any,
+    ) -> Any:
+        """Fetch public comments on posts (1–200 post URLs), billed per delivered page of 20.
+
+        `sort`: `"popular"` across platforms, or `"latest"` where supported.
+        JSON responses report `batch["charged_credits"]` and per-item `charged_credits`.
+        """
         body = {"urls": list(urls), "format": format, **extra}
         if limit is not None:
             body["limit"] = limit
@@ -90,12 +184,24 @@ class SocialBatchAPI:
             body["sort"] = sort
         return self._post_action("/v1/comments", body, fields, wait, idempotency_key)
 
-    def search(self, queries: Sequence[Query], *, limit: Optional[int] = None, sort: Optional[str] = None,
-               format: str = "json", fields: Optional[Sequence[str]] = None, wait: Optional[bool] = None,
-               idempotency_key: Optional[str] = None, **extra: Any) -> Any:
-        """Keyword search on public posts.
+    def search(
+        self,
+        queries: Sequence[Query],
+        *,
+        limit: Optional[int] = None,
+        sort: Optional[str] = None,
+        format: str = "json",
+        fields: Optional[Sequence[str]] = None,
+        wait: Optional[bool] = None,
+        idempotency_key: Optional[str] = None,
+        **extra: Any,
+    ) -> Any:
+        """Run keyword search on public posts (1–50 queries), billed per delivered page of 20.
 
-        queries: [{"platform": "youtube", "query": "mcp server"}, ...]
+        `queries`: `[{"platform": "youtube", "query": "mcp server"}, ...]` across any active
+        platform in `PLATFORMS` (`xiaohongshu` accepts input alias `rednote`; check `pricing()`
+        for `available` and `paused_actions`).
+        JSON responses report `batch["charged_credits"]` and per-item `charged_credits`.
         """
         body = {"queries": [dict(q) if isinstance(q, Mapping) else q for q in queries], "format": format, **extra}
         if limit is not None:
@@ -104,14 +210,23 @@ class SocialBatchAPI:
             body["sort"] = sort
         return self._post_action("/v1/search", body, fields, wait, idempotency_key)
 
-    def create_batch(self, action: str, *, urls: Optional[Sequence[str]] = None,
-                     targets: Optional[Sequence[str]] = None, queries: Optional[Sequence[Query]] = None,
-                     webhook_url: Optional[str] = None, idempotency_key: Optional[str] = None, **extra: Any) -> Any:
-        """Queue a batch without waiting (action: post, profile, comments or search).
+    def create_batch(
+        self,
+        action: str,
+        *,
+        urls: Optional[Sequence[str]] = None,
+        targets: Optional[Sequence[str]] = None,
+        queries: Optional[Sequence[Query]] = None,
+        webhook_url: Optional[str] = None,
+        idempotency_key: Optional[str] = None,
+        **extra: Any,
+    ) -> Dict[str, Any]:
+        """Queue an asynchronous batch without waiting (`action`: post, profile, comments, or search).
 
-        Poll it with wait_for_batch() / get_batch(), or pass webhook_url to be called when it finishes.
+        Poll with `wait_for_batch()` / `get_batch()`, or pass `webhook_url` to receive
+        `batch.completed` when finished.
         """
-        body: dict = {"action": action, **extra}
+        body: Dict[str, Any] = {"action": action, **extra}
         if urls is not None:
             body["urls"] = list(urls)
         if targets is not None:
@@ -122,17 +237,33 @@ class SocialBatchAPI:
             body["webhook_url"] = webhook_url
         return self._request("POST", "/v1/batches", body=body, idempotency_key=idempotency_key)
 
-    def get_batch(self, batch_id: str, *, format: str = "json", fields: Optional[Sequence[str]] = None,
-                  limit: int = 100, offset: int = 0) -> Any:
-        """One page of a batch's results (limit 1–500)."""
-        params: dict = {"format": format, "limit": limit, "offset": offset}
+    def get_batch(
+        self,
+        batch_id: str,
+        *,
+        format: str = "json",
+        fields: Optional[Sequence[str]] = None,
+        limit: int = 100,
+        offset: int = 0,
+    ) -> Any:
+        """Retrieve one page of a batch's status and results (`limit` 1–500).
+
+        In `format="json"`, returns `{"batch": {..., "charged_credits": int, "charged_usd": float},
+        "offset": int, "limit": int, "items": [...]}`.
+        """
+        params: Dict[str, Any] = {"format": format, "limit": limit, "offset": offset}
         if fields:
             params["fields"] = ",".join(fields)
         return self._request("GET", f"/v1/batches/{urllib.parse.quote(batch_id, safe='')}", params=params)
 
-    def iter_batch_items(self, batch_id: str, *, fields: Optional[Sequence[str]] = None,
-                         page_size: int = 500) -> Iterator[dict]:
-        """Every item of a batch, page by page."""
+    def iter_batch_items(
+        self,
+        batch_id: str,
+        *,
+        fields: Optional[Sequence[str]] = None,
+        page_size: int = 500,
+    ) -> Iterator[Dict[str, Any]]:
+        """Yield every item dict of a batch, page by page (each item includes `charged_credits`)."""
         offset = 0
         while True:
             page = self.get_batch(batch_id, fields=fields, limit=page_size, offset=offset)
@@ -142,37 +273,47 @@ class SocialBatchAPI:
                 return
             offset += len(items)
 
-    def wait_for_batch(self, batch_id: str, *, poll_seconds: float = 3.0, timeout: float = 900.0) -> dict:
-        """Poll until the batch is finished; returns the batch summary."""
+    def wait_for_batch(self, batch_id: str, *, poll_seconds: float = 3.0, timeout: float = 900.0) -> Dict[str, Any]:
+        """Poll until the batch finishes; returns the `batch` summary dict (including `charged_credits`)."""
         deadline = time.monotonic() + timeout
         while True:
             summary = self.get_batch(batch_id, limit=1)["batch"]
-            if summary.get("status") in _DONE or (summary.get("queued", 0) == 0 and summary.get("processing", 0) == 0
-                                                  and summary.get("total", 0) > 0):
+            if summary.get("status") in _DONE or (
+                summary.get("queued", 0) == 0
+                and summary.get("processing", 0) == 0
+                and summary.get("total", 0) > 0
+            ):
                 return summary
             if time.monotonic() >= deadline:
                 raise TimeoutError(f"batch {batch_id} still running after {timeout:.0f}s")
             time.sleep(poll_seconds)
 
-    def job(self, job_id: str, *, fields: Optional[Sequence[str]] = None) -> Any:
+    def job(self, job_id: str, *, fields: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+        """Retrieve a single job item by ID (includes `charged_credits` and `result`)."""
         params = {"fields": ",".join(fields)} if fields else None
         return self._request("GET", f"/v1/jobs/{urllib.parse.quote(job_id, safe='')}", params=params)
 
     # ---------- account and prices ----------
 
-    def account(self) -> dict:
-        """Balance and account details. Free."""
+    def account(self) -> Dict[str, Any]:
+        """Credit balance (`balance_credits`, `reserved_credits`, `available_credits`) and limits. Free."""
         return self._request("GET", "/v1/account")
 
-    def pricing(self) -> dict:
-        """Current USD price table. No key needed."""
+    def pricing(self) -> Dict[str, Any]:
+        """Live 16-platform credit price sheet (`$1 = 10,000 credits`, `1 credit = $0.0001`). No key needed."""
         return self._request("GET", "/v1/pricing", auth=False)
 
-    def quote(self, action: str = "post", *, urls: Optional[Sequence[str]] = None,
-              targets: Optional[Sequence[str]] = None, queries: Optional[Sequence[Query]] = None,
-              **extra: Any) -> dict:
-        """Free price estimate for a batch before you run it. No key needed."""
-        body: dict = {"action": action, **extra}
+    def quote(
+        self,
+        action: str = "post",
+        *,
+        urls: Optional[Sequence[str]] = None,
+        targets: Optional[Sequence[str]] = None,
+        queries: Optional[Sequence[Query]] = None,
+        **extra: Any,
+    ) -> Dict[str, Any]:
+        """Zero-cost credit estimate (`estimated_total_credits`, `reserved_total_credits`) before running a batch. No key needed."""
+        body: Dict[str, Any] = {"action": action, **extra}
         if urls is not None:
             body["urls"] = list(urls)
         if targets is not None:
@@ -183,16 +324,37 @@ class SocialBatchAPI:
 
     # ---------- plumbing ----------
 
-    def _post_action(self, path: str, body: dict, fields, wait, idempotency_key) -> Any:
+    def _post_action(
+        self,
+        path: str,
+        body: Dict[str, Any],
+        fields: Optional[Sequence[str]],
+        wait: Optional[bool],
+        idempotency_key: Optional[str],
+    ) -> Any:
         if fields:
             body["fields"] = list(fields)
         if wait is not None:
             body["wait"] = wait
-        return self._request("POST", path, body=body, idempotency_key=idempotency_key,
-                             text=str(body.get("format", "json")).lower() in _TEXT_FORMATS)
+        return self._request(
+            "POST",
+            path,
+            body=body,
+            idempotency_key=idempotency_key,
+            text=str(body.get("format", "json")).lower() in _TEXT_FORMATS,
+        )
 
-    def _request(self, method: str, path: str, *, body: Optional[dict] = None, params: Optional[dict] = None,
-                 idempotency_key: Optional[str] = None, auth: bool = True, text: Optional[bool] = None) -> Any:
+    def _request(
+        self,
+        method: str,
+        path: str,
+        *,
+        body: Optional[Dict[str, Any]] = None,
+        params: Optional[Dict[str, Any]] = None,
+        idempotency_key: Optional[str] = None,
+        auth: bool = True,
+        text: Optional[bool] = None,
+    ) -> Any:
         url = self.base_url + path
         if params:
             url += "?" + urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
@@ -203,9 +365,11 @@ class SocialBatchAPI:
             headers["Content-Type"] = "application/json"
         if auth:
             if not self.api_key:
-                raise SocialBatchAPIError(401, "missing_api_key",
-                                          "Set SOCIALBATCH_API_KEY or pass api_key=. Get a key at "
-                                          "https://socialbatchapi.com/dashboard")
+                raise SocialBatchAPIError(
+                    401,
+                    "missing_api_key",
+                    "Set SOCIALBATCH_API_KEY or pass api_key=. Get a key at https://socialbatchapi.com/console",
+                )
             headers["Authorization"] = f"Bearer {self.api_key}"
         if idempotency_key:
             headers["Idempotency-Key"] = idempotency_key
@@ -217,8 +381,11 @@ class SocialBatchAPI:
         except urllib.error.HTTPError as e:
             raw = e.read()
             raise _error_from(e.code, raw) from None
-        if text or (params and str(params.get("format", "json")).lower() in _TEXT_FORMATS) \
-                or not ctype.startswith("application/json"):
+        if (
+            text
+            or (params and str(params.get("format", "json")).lower() in _TEXT_FORMATS)
+            or not ctype.startswith("application/json")
+        ):
             return raw.decode("utf-8", "replace")
         return json.loads(raw.decode("utf-8")) if raw else None
 

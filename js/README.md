@@ -1,6 +1,22 @@
 # socialbatchapi (JavaScript)
 
-JavaScript client and stdio MCP bridge for [SocialBatchAPI](https://socialbatchapi.com) (Social Batch API): public posts, creator profiles, comments, keyword search and optional transcripts from 11 global and Chinese social platforms. Node 18+, no dependencies, ES modules.
+JavaScript client and stdio MCP bridge for [SocialBatchAPI](https://socialbatchapi.com): batch public posts, creator profiles, comments, keyword search, and optional video transcripts across 16 global and Chinese social media platforms. Node 18+, zero dependencies, ES modules.
+
+## Supported platforms (16)
+
+- **Global (8):** `tiktok`, `instagram`, `youtube`, `threads`, `facebook`, `x`, `reddit`, `linkedin`
+- **Chinese (8):** `douyin`, `xiaohongshu` (search paused), `bilibili`, `weibo`, `wechat_channels`, `wechat_mp` (paused), `kuaishou`, `zhihu`
+
+## Credit pricing (`$1 = 10,000 credits`, `1 credit = $0.0001`)
+
+- X post or profile-only: `3 credits` (`$0.0003`)
+- YouTube / Instagram / Facebook / Reddit search or post: from `5 credits` (`$0.0005`)
+- TikTok / Douyin / Bilibili post: `10 credits` (`$0.0010`)
+- List actions (`profiles` with `includePosts: true`, `comments`, `search`): billed per page of 20 items (`ceil(limit / 20)` reserved, only delivered pages charged)
+- Transcripts (`includeTranscript: true` on `posts`): `+5` to `+50 credits` flat add-on when native captions exist, or `50 credits/min` speech-to-text fallback
+- Failed items in an accepted batch cost `0 credits`
+- Free trial: eligible new accounts signing in with Google at [socialbatchapi.com/console](https://socialbatchapi.com/console) receive `2,000 credits` (`$0.20`), no card required
+- Top-up tiers: `$10` (`0%` bonus), `$50` (`+3%`), `$200` (`+8%`), `$1,000` (`+12%`); prepaid credits never expire and are non-refundable except where required by law
 
 ## Install
 
@@ -9,49 +25,53 @@ npm install socialbatchapi
 ```
 
 ```js
-import { SocialBatchAPI, SocialBatchAPIError } from "socialbatchapi";
+import { PLATFORMS, SocialBatchAPI, SocialBatchAPIError } from "socialbatchapi";
 ```
 
-Get an API key at [socialbatchapi.com/dashboard](https://socialbatchapi.com/dashboard) (eligible new accounts get $0.20 free credit) and save it as `SOCIALBATCH_API_KEY`.
+Get an API key at [socialbatchapi.com/console](https://socialbatchapi.com/console) and save it as `SOCIALBATCH_API_KEY`.
 
 ## Use
 
 ```js
 const sb = new SocialBatchAPI(); // reads SOCIALBATCH_API_KEY; or new SocialBatchAPI({ apiKey: "sb_live_..." })
 
-// Free: price sheet and cost estimate (no key needed)
-await sb.pricing();
-await sb.quote("post", { urls: ["https://www.youtube.com/watch?v=M7lc1UVf-VE"] });
+// Free: live 16-platform credit price sheet and zero-cost batch quote (no key needed)
+const priceSheet = await sb.pricing();
+const estimate = await sb.quote("post", { urls: ["https://www.youtube.com/watch?v=M7lc1UVf-VE"] });
+console.log(estimate.estimated_total_credits);
 
 // Posts and videos, 1–1,000 links, platforms can be mixed
 const res = await sb.posts(
   ["https://www.tiktok.com/@creator/video/742891034819201", "https://www.youtube.com/watch?v=M7lc1UVf-VE"],
   { includeTranscript: true, fields: ["url", "title", "stats", "transcript.text"] },
 );
+console.log(res.batch.charged_credits);
 
 // Profiles with recent posts, comments, keyword search
-await sb.profiles(["tiktok:@creator"], { limit: 10 });
-await sb.comments(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], { limit: 50, sort: "popular" });
+await sb.profiles(["tiktok:@creator"], { limit: 20 });
+await sb.comments(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], { limit: 40, sort: "popular" });
 await sb.search([{ platform: "douyin", query: "AI workflow" }], { limit: 20 });
 
 // Markdown output for LLM context (returns a string)
 console.log(await sb.posts(["https://www.youtube.com/watch?v=M7lc1UVf-VE"], { format: "markdown" }));
 
 // Large jobs: create a batch, wait, then page through items
-const created = await sb.createBatch("post", { urls: [/* ... */], webhookUrl: "https://example.com/hook" });
+const created = await sb.createBatch("post", { urls: ["https://x.com/a/status/1"], webhookUrl: "https://example.com/hook" });
 const batchId = created.batch.id; // starts with bat_
-await sb.waitForBatch(batchId);
-for await (const item of sb.iterBatchItems(batchId, { fields: ["url", "stats"] })) console.log(item);
+const summary = await sb.waitForBatch(batchId);
+console.log(summary.charged_credits);
+for await (const item of sb.iterBatchItems(batchId, { fields: ["url", "stats"] })) console.log(item.charged_credits, item);
 
-// Balance
-await sb.account();
+// Credit balance (free)
+const acct = await sb.account();
+console.log(acct.available_credits);
 ```
 
-Data methods accept `idempotencyKey` for safe retries; extra options are passed through to the API. Request errors throw `SocialBatchAPIError` with `status`, `code`, `message` and `body`. Item-level failures do not throw: the item comes back with `status: "failed"` and costs $0.00.
+Data methods accept `idempotencyKey` for safe retries; extra options are passed through to the API. Request errors throw `SocialBatchAPIError` with `status`, `code`, `message`, and `body`. Item-level failures do not throw: the item comes back with `status: "failed"` and `charged_credits: 0`.
 
 ## stdio MCP bridge
 
-Most MCP clients can connect to `https://socialbatchapi.com/mcp` directly (see [MCP setup](https://github.com/mcncarl/socialbatchapi/blob/main/mcp/README.md)). For a client that can only start a local command, run the bridge. It forwards JSON-RPC from stdin to the remote server and writes replies to stdout:
+Most MCP clients can connect to `https://socialbatchapi.com/mcp` directly over Streamable HTTP (see [MCP server setup](https://github.com/mcncarl/socialbatchapi/blob/main/mcp/README.md)). For a client that can only start a local command, run the bridge. It forwards JSON-RPC from stdin to the SocialBatchAPI MCP server (`https://socialbatchapi.com/mcp`) and writes replies to stdout:
 
 ```json
 {
@@ -65,7 +85,7 @@ Most MCP clients can connect to `https://socialbatchapi.com/mcp` directly (see [
 }
 ```
 
-Without a key the client can still connect and list the tools; calling a tool needs the key. `SOCIALBATCH_MCP_URL` overrides the server address.
+Without a key the client can still connect and list the tools; calling a tool requires the key. `SOCIALBATCH_MCP_URL` overrides the server address.
 
 ## Test
 
@@ -75,8 +95,8 @@ From a clone of [the repository](https://github.com/mcncarl/socialbatchapi):
 cd js && npm test
 ```
 
-Set `SOCIALBATCH_TEST_URL` and `SOCIALBATCH_TEST_KEY` to also run the live tests against a server you control.
+Set `SOCIALBATCH_TEST_URL` and `SOCIALBATCH_TEST_KEY` to also run live verification against an account you control.
 
 ## License
 
-MIT. See [LICENSE](https://github.com/mcncarl/socialbatchapi/blob/main/LICENSE). Source, MCP configs and an agent skill: https://github.com/mcncarl/socialbatchapi
+MIT. See [LICENSE](https://github.com/mcncarl/socialbatchapi/blob/main/LICENSE). Source, MCP server configs, and agent skill: https://github.com/mcncarl/socialbatchapi

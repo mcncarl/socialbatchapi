@@ -1,10 +1,31 @@
-// JavaScript client for SocialBatchAPI (Social Batch API).
-// Public posts, creator profiles, comments and keyword search results from global and Chinese
-// social platforms through one REST API. Pay as you go in USD from $0.005 per item; failed items cost $0.00.
+// JavaScript client for SocialBatchAPI.
+// Batch public posts, creator profiles, comments, keyword search results, and optional video
+// transcripts across 16 global and Chinese social media platforms through one REST API.
+// Prepaid credits ($1 = 10,000 credits, 1 credit = $0.0001; from 3 credits per post; failed items cost 0 credits).
 // Docs: https://socialbatchapi.com/docs   No dependencies; needs Node.js 18+ (global fetch) or a browser-like runtime.
 
 export const DEFAULT_BASE_URL = "https://socialbatchapi.com";
-const USER_AGENT = "socialbatchapi-js/0.1.0";
+export const VERSION = "0.2.0";
+export const PLATFORMS = Object.freeze([
+  "tiktok",
+  "instagram",
+  "youtube",
+  "threads",
+  "facebook",
+  "x",
+  "reddit",
+  "linkedin",
+  "douyin",
+  "xiaohongshu",
+  "bilibili",
+  "weibo",
+  "wechat_channels",
+  "wechat_mp",
+  "kuaishou",
+  "zhihu",
+]);
+
+const USER_AGENT = `socialbatchapi-js/${VERSION}`;
 const TEXT_FORMATS = new Set(["markdown", "jsonl", "csv"]);
 const DONE = new Set(["completed", "failed", "cancelled"]);
 
@@ -32,19 +53,25 @@ export class SocialBatchAPI {
     this._fetch = opts.fetch ?? globalThis.fetch;
   }
 
-  /** Public post details (1–1,000 links, platforms can be mixed). From $0.005 per post. */
+  /**
+   * Public post or video details (1–1,000 links across any mix of the 16 supported platforms).
+   * Priced from 3 credits per post ($1 = 10,000 credits); JSON responses include batch.charged_credits and item.charged_credits.
+   */
   posts(urls, { includeTranscript = false, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     return this._action("/v1/posts", { urls, include_transcript: includeTranscript, format, ...extra }, fields, wait, idempotencyKey);
   }
 
-  /** Public creator profiles, optionally with recent posts. Target: profile URL or "platform:handle". */
+  /**
+   * Public creator profiles, optionally with recent posts (1–100 targets).
+   * Target: profile URL or "platform:handle". Profile + posts is billed per delivered page of 20 items.
+   */
   profiles(targets, { includePosts = true, limit, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     const body = { targets, include_posts: includePosts, format, ...extra };
     if (limit !== undefined) body.limit = limit;
     return this._action("/v1/profiles", body, fields, wait, idempotencyKey);
   }
 
-  /** Public comments on posts. sort: "popular" everywhere, "latest" where the platform offers it. */
+  /** Public comments on posts (1–200 URLs), billed per delivered page of 20 items. */
   comments(urls, { limit, sort, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     const body = { urls, format, ...extra };
     if (limit !== undefined) body.limit = limit;
@@ -52,7 +79,7 @@ export class SocialBatchAPI {
     return this._action("/v1/comments", body, fields, wait, idempotencyKey);
   }
 
-  /** Keyword search. queries: [{platform: "youtube", query: "mcp server"}, ...] */
+  /** Keyword search across active platforms in PLATFORMS (1–50 queries), billed per delivered page of 20 items. */
   search(queries, { limit, sort, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     const body = { queries, format, ...extra };
     if (limit !== undefined) body.limit = limit;
@@ -70,14 +97,14 @@ export class SocialBatchAPI {
     return this._request("POST", "/v1/batches", { body, idempotencyKey });
   }
 
-  /** One page of a batch's results (limit 1–500). */
+  /** One page of a batch's status and results (limit 1–500; includes batch.charged_credits). */
   getBatch(batchId, { format = "json", fields, limit = 100, offset = 0 } = {}) {
     const params = { format, limit, offset };
     if (fields) params.fields = fields.join(",");
     return this._request("GET", `/v1/batches/${encodeURIComponent(batchId)}`, { params, text: TEXT_FORMATS.has(format) });
   }
 
-  /** Every item of a batch, page by page. */
+  /** Every item of a batch, page by page (each item includes charged_credits). */
   async *iterBatchItems(batchId, { fields, pageSize = 500 } = {}) {
     for (let offset = 0; ; ) {
       const page = await this.getBatch(batchId, { fields, limit: pageSize, offset });
@@ -88,7 +115,7 @@ export class SocialBatchAPI {
     }
   }
 
-  /** Poll until the batch is finished; resolves to the batch summary. */
+  /** Poll until the batch is finished; resolves to the batch summary (including charged_credits). */
   async waitForBatch(batchId, { pollMs = 3000, timeoutMs = 900_000 } = {}) {
     const deadline = Date.now() + timeoutMs;
     for (;;) {
@@ -99,21 +126,22 @@ export class SocialBatchAPI {
     }
   }
 
+  /** Retrieve a single job item by ID (includes charged_credits and result). */
   job(jobId, { fields } = {}) {
     return this._request("GET", `/v1/jobs/${encodeURIComponent(jobId)}`, { params: fields ? { fields: fields.join(",") } : undefined });
   }
 
-  /** Balance and account details. Free. */
+  /** Credit balance (balance_credits, reserved_credits, available_credits) and account limits. Free. */
   account() {
     return this._request("GET", "/v1/account");
   }
 
-  /** Current USD price table. No key needed. */
+  /** Live 16-platform credit price sheet ($1 = 10,000 credits, 1 credit = $0.0001). No key needed. */
   pricing() {
     return this._request("GET", "/v1/pricing", { auth: false });
   }
 
-  /** Free price estimate for a batch before you run it. No key needed. */
+  /** Zero-cost credit estimate (estimated_total_credits, reserved_total_credits) before running a batch. No key needed. */
   quote(action = "post", { urls, targets, queries, ...extra } = {}) {
     const body = { action, ...extra };
     if (urls) body.urls = urls;
@@ -138,8 +166,11 @@ export class SocialBatchAPI {
     if (body !== undefined) headers["Content-Type"] = "application/json";
     if (auth) {
       if (!this.apiKey) {
-        throw new SocialBatchAPIError(401, "missing_api_key",
-          "Set SOCIALBATCH_API_KEY or pass { apiKey }. Get a key at https://socialbatchapi.com/dashboard");
+        throw new SocialBatchAPIError(
+          401,
+          "missing_api_key",
+          "Set SOCIALBATCH_API_KEY or pass { apiKey }. Get a key at https://socialbatchapi.com/console",
+        );
       }
       headers.Authorization = `Bearer ${this.apiKey}`;
     }

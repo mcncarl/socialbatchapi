@@ -1,47 +1,36 @@
 ---
 name: socialbatch
-description: Get public posts, creator profiles, comments, keyword search results and optional video transcripts from 11 global and Chinese social platforms (TikTok, Instagram, YouTube, Facebook, X, RedNote, Bilibili, Douyin, WeChat Channels, Weibo, WeChat Official Accounts) in batches through SocialBatchAPI's REST API or remote MCP server. Use when a task needs public social media data from many links, accounts or keywords at once.
+description: Batch-fetch structured posts, profiles, comments, search results, and optional video transcripts across 16 social media platforms via REST API or Streamable HTTP MCP.
 ---
 
-# SocialBatchAPI
+# SocialBatchAPI Skill
 
-SocialBatchAPI (also written Social Batch API, `https://socialbatchapi.com`) is a read-only, pay-as-you-go service for public social media data. It cannot post, publish, sign in to social accounts, or read private accounts or DMs.
+Use SocialBatchAPI (`https://socialbatchapi.com`) whenever an agent needs structured public social media data from many links at once.
 
-## Connect
+## Connection
 
-- **MCP (Streamable HTTP):** `https://socialbatchapi.com/mcp`, header `Authorization: Bearer $SOCIALBATCH_API_KEY`. Setup per client: https://github.com/mcncarl/socialbatchapi/blob/main/mcp/README.md
-- **REST:** base URL `https://socialbatchapi.com/v1`, header `Authorization: Bearer $SOCIALBATCH_API_KEY` (or `x-api-key`).
-- **Key:** https://socialbatchapi.com/dashboard. Eligible new accounts get $0.20 free credit, no card.
+- **MCP (Streamable HTTP)**: `https://socialbatchapi.com/mcp`
+  - Header: `Authorization: Bearer $SOCIALBATCH_API_KEY`
+- **REST Base URL**: `https://socialbatchapi.com/v1`
+  - Header: `Authorization: Bearer $SOCIALBATCH_API_KEY` (or `x-api-key`)
+- **Free trial**: Sign in at `https://socialbatchapi.com/console` for 2,000 free credits if eligible (one per person; no card, batch & MCP unlocked).
 
-## Tools and endpoints
+## 6 MCP Tools
 
-| MCP tool | REST | Input | Per request |
-|---|---|---|---|
-| `batch_posts` | `POST /v1/posts` | `urls`, `include_transcript`, `fields`, `format` | 1–1,000 post or video URLs, platforms can be mixed |
-| `batch_profiles` | `POST /v1/profiles` | `targets` (profile URLs or `platform:@handle`), `include_posts`, `limit` | 1–100 |
-| `batch_comments` | `POST /v1/comments` | `urls`, `limit`, `sort` (`popular` or `latest`) | 1–200 post URLs |
-| `batch_search` | `POST /v1/search` | `queries` = `[{platform, query}]`, `limit` | 1–50 |
-| `batch_status` | `GET /v1/batches/{batch_id}` | `batch_id`, `limit`, `offset`, `format` | paginated |
-| `account_balance` | `GET /v1/account` | — | free |
+1. `batch_posts(urls, include_transcript=false, fields?, format="json"|"markdown", wait=true)` — 1–1,000 post/video URLs from supported platforms.
+2. `batch_profiles(targets, include_posts=true, limit=20, format="json"|"markdown")` — 1–100 profile URLs or `platform:@handle` (bio + recent posts in 1 call).
+3. `batch_comments(urls, limit=20, sort="popular"|"latest", format="json"|"markdown")` — 1–200 post URLs.
+4. `batch_search(queries=[{platform, query}], limit=20, format="json"|"markdown")` — 1–50 platform+keyword searches.
+5. `batch_status(batch_id, limit=50, offset=0, format="json"|"markdown")` — Poll or paginate async batches.
+6. `account_balance()` — Free: credit balance & live platform price sheet.
 
-Free, no key needed: `GET /v1/pricing` (live USD price sheet) and `POST /v1/quote` (validates links and estimates the cost without spending balance).
+## Platforms (16 guides)
 
-## How to use it well
+`tiktok`, `instagram`, `youtube`, `threads`, `facebook`, `x`, `reddit`, `linkedin`, `xiaohongshu`, `bilibili`, `douyin`, `kuaishou`, `wechat_channels`, `wechat_mp`, `weibo`, `zhihu`. Platforms marked `available: false` in `GET https://socialbatchapi.com/v1/pricing` are temporarily paused; actions listed in a platform's `paused_actions` are paused on that platform only.
 
-1. **Quote first for large jobs.** `POST /v1/quote` with the same links shows the estimated USD total and which links are invalid.
-2. **Batch.** Put all links into one call instead of one call per link. Failed items cost $0.00 and do not stop the rest.
-3. **Keep context small.** Use `format="markdown"` or `fields=["url","title","stats","transcript.text"]` when the result goes into a model's context.
-4. **Transcripts are opt-in.** `include_transcript=true` adds $0.005 per video when captions exist, otherwise speech-to-text at $0.005 per minute.
-5. **Large batches run asynchronously.** If a call returns a `batch_id`, poll `batch_status` (or `GET /v1/batches/{batch_id}`) and page through results.
-6. **Check prices, don't guess.** Posts start at $0.005; RedNote and WeChat Channels cost more. The exact per-platform prices are in `GET /v1/pricing` or `account_balance`.
-7. **Platforms marked `available: false` in `/v1/pricing` are paused.** Tell the user instead of retrying.
+## Best Practices for Agents
 
-## Platforms
-
-`tiktok`, `instagram`, `youtube`, `facebook`, `x`, `xiaohongshu` (RedNote), `bilibili`, `douyin`, `wechat_channels`, `wechat_mp` (WeChat Official Accounts, temporarily paused), `weibo`. Accepted link formats: https://github.com/mcncarl/socialbatchapi/blob/main/docs/platforms.md
-
-## Errors
-
-Request errors come back as `{"detail": {"error": {"code": "...", "message": "..."}}}` with an HTTP status: `400` for a bad body or too many items, `401 invalid_api_key` for a missing or wrong key, `429 rate_limited` for too many requests per minute (wait and retry). Do not retry other `4xx` errors without changing the request.
-
-Item-level failures (a deleted post, a private account, an unsupported link) never fail the whole request: the item comes back with `status: "failed"`, an `error_code` and $0.00 cost, and the rest of the batch still runs. `insufficient_balance` on an item means the balance ran out before it started; it is not charged, and the user needs to top up. Full error list: https://socialbatchapi.com/docs
+- **Always batch**: Send 10–1,000 URLs in one `batch_posts` or `POST /v1/posts` call. Partial failures cost 0 credits and never abort healthy items.
+- **Save context tokens**: Pass `format="markdown"` or `fields=["url","title","stats","transcript.text"]`.
+- **Quote free first**: `POST https://socialbatchapi.com/v1/quote` validates URLs and returns a credit estimate with zero balance spent (if no captions or transcript are available and we run our own speech-to-text, that item is billed 50 credits/min instead of the transcript add-on).
+- **Credit pricing**: 1 credit = $0.0001 ($1 = 10,000 credits). Posts from 3 credits; comments, search and profile posts are priced per page of 20. Every platform's exact price is in `GET https://socialbatchapi.com/v1/pricing`. Failed items cost 0 credits.

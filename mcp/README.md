@@ -2,10 +2,11 @@
 
 - Endpoint: `https://socialbatchapi.com/mcp` (Streamable HTTP)
 - Auth header: `Authorization: Bearer sb_live_YOUR_API_KEY`
-- Get a key: https://socialbatchapi.com/dashboard (eligible new accounts get $0.20 free credit)
+- Get a key: https://socialbatchapi.com/console (eligible new accounts signing in with Google receive 2,000 free credits, worth $0.20)
 - Tools: `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`
+- Coverage: 16 social platforms (`$1 = 10,000 credits`, `1 credit = $0.0001`; posts from 3 credits; failed items cost 0 credits)
 
-Without a key, a client can still connect and list the tools; calling a tool needs a key (or OAuth sign-in in clients that support it). The snippets below match the step-by-step guides on the website as of 2026-12-08. Agent apps change their config formats often, so if a snippet stops working, check the linked guide.
+Without a key, a client can still connect and list the tools; calling a tool requires a key (or OAuth sign-in in clients that support it). The snippets below match the step-by-step guides on the website as of 2026-12-11. Agent apps update their config formats periodically, so if a snippet stops working, check the linked guide.
 
 Replace `sb_live_YOUR_API_KEY` with your key, or set `SOCIALBATCH_API_KEY` where the snippet uses it.
 
@@ -95,18 +96,17 @@ Guide: https://socialbatchapi.com/integrations/gemini-cli
 
 ## Claude Desktop and claude.ai
 
-Customize → Connectors → Add → Add custom connector. Server URL: `https://socialbatchapi.com/mcp`. For sign-in choose API key, paste your key and send it as `Authorization: Bearer`. If there is no API key option, choose No sign-in and add the request header `authorization: Bearer sb_live_YOUR_API_KEY`.
+Customize → Connectors → Add → Add custom connector. Server URL: `https://socialbatchapi.com/mcp`. For sign-in choose API key, paste your key, and send it as `Authorization: Bearer`. If there is no API key option, choose No sign-in and add the request header `authorization: Bearer sb_live_YOUR_API_KEY`.
 
-Fallback for older accounts, in `claude_desktop_config.json` (needs Node.js):
+Fallback for older accounts in `claude_desktop_config.json` (needs Node.js 18+):
 
 ```json
 {
   "mcpServers": {
     "socialbatch": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://socialbatchapi.com/mcp",
-               "--header", "Authorization:${AUTH_HEADER}", "--no-oauth"],
-      "env": { "AUTH_HEADER": "Bearer sb_live_YOUR_API_KEY" }
+      "args": ["-y", "socialbatchapi"],
+      "env": { "SOCIALBATCH_API_KEY": "sb_live_YOUR_API_KEY" }
     }
   }
 }
@@ -114,7 +114,7 @@ Fallback for older accounts, in `claude_desktop_config.json` (needs Node.js):
 
 Guide: https://socialbatchapi.com/integrations/claude-desktop
 
-## Windsurf (Devin Desktop)
+## Devin Desktop (formerly Windsurf)
 
 `~/.config/devin/mcp_config.json` (`%APPDATA%\devin\mcp_config.json` on Windows). On older Windsurf builds the file is `~/.codeium/windsurf/mcp_config.json` and the address field is `serverUrl`.
 
@@ -154,7 +154,7 @@ Guide: https://socialbatchapi.com/integrations/antigravity
 
 ## Clients that can only start a local command (stdio)
 
-Use the bridge from the [`socialbatchapi`](https://www.npmjs.com/package/socialbatchapi) npm package ([source](../js/bin/socialbatchapi-mcp.js)). It forwards stdio JSON-RPC to the remote server and needs Node 18+ and no dependencies:
+Use the stdio bridge from the [`socialbatchapi`](https://www.npmjs.com/package/socialbatchapi) npm package ([source](../js/bin/socialbatchapi-mcp.js)). It forwards stdio JSON-RPC to `https://socialbatchapi.com/mcp` and needs Node 18+ with zero dependencies:
 
 ```json
 {
@@ -168,14 +168,14 @@ Use the bridge from the [`socialbatchapi`](https://www.npmjs.com/package/socialb
 }
 ```
 
-Without npm, point the client at a clone instead: `"command": "node"`, `"args": ["/path/to/socialbatchapi/js/bin/socialbatchapi-mcp.js"]`.
+Without npm, point the client at a local clone instead: `"command": "node"`, `"args": ["/path/to/socialbatchapi/js/bin/socialbatchapi-mcp.js"]`.
 
 ## First things to try
 
 - "Use SocialBatchAPI to check my balance." (free)
-- "Use SocialBatchAPI to get the TikTok profile @YOUR_HANDLE with its 10 latest posts, then tell me which post got the most views." ($0.005, one call)
+- "Use SocialBatchAPI to get the TikTok profile @YOUR_HANDLE with its 10 latest posts, then tell me which post got the most views." (20 credits, one call)
 - "Use SocialBatchAPI to search Douyin and Bilibili for 'AI workflow' and summarize the top 10 results on each."
 
 ## Remove it
 
-Delete the `socialbatch` entry from the client config and restart the client. To cut off every agent at once, delete the API key in the dashboard.
+Delete the `socialbatch` entry from the client config and restart the client. To revoke access across every agent at once, delete the API key in the console (`https://socialbatchapi.com/console`).
