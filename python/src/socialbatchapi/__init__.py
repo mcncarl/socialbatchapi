@@ -2,8 +2,8 @@
 
 Batch public posts, creator profiles, comments, keyword search results, and optional
 video transcripts across 16 global and Chinese social media platforms through one REST API.
-Prepaid credit billing ($1 = 10,000 credits, 1 credit = $0.0001; from 3 credits per post;
-failed items in an accepted batch cost 0 credits).
+Use pricing() for current platform rates and quote() for a free batch estimate.
+Failed items in an accepted batch cost 0 credits.
 
     from socialbatchapi import SocialBatchAPI
 
@@ -23,4 +23,4 @@ __all__ = [
     "Platform",
     "__version__",
 ]
-__version__ = "0.2.0"
+__version__ = "0.2.1"

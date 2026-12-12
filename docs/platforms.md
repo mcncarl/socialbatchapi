@@ -1,43 +1,43 @@
 # Platforms, credit pricing, and accepted inputs
 
-Prices are in prepaid **credits** (`$1 = 10,000 credits`, `1 credit = $0.0001`), synced from `GET https://socialbatchapi.com/v1/pricing` on 2026-12-11.
-That endpoint is the live source of truth and requires no API key; query it or `POST https://socialbatchapi.com/v1/quote` before relying on static numbers.
+This snapshot uses prepaid credits ($1 = 10,000 credits) and was checked against [pricing](https://socialbatchapi.com/v1/pricing) and [status](https://socialbatchapi.com/v1/status) on 2026-12-12.
+The public price sheet needs no key. Get a fresh estimate with `POST /v1/quote` before running a batch.
 
 ## Billing rules
 
 - **Exchange rate:** `$1 = 10,000 credits` (`1 credit = $0.0001`). No monthly subscription; prepaid balance never expires.
 - **Per-item vs. paged actions:**
   - **Post** and **Profile only** (`include_posts=false`) are billed per item.
-  - **Profile + recent posts** (`include_posts=true`), **Comments**, and **Search** are billed **per page of 20 items**: `limit=N` (default `20`, max `50`) reserves `ceil(N / 20)` pages and charges only for the pages actually delivered (at least 1 page when the item succeeds). `limit` is an upper bound; platforms may return fewer items than requested.
-- **Transcripts (`include_transcript=true` on posts):** adds the platform's flat caption add-on (`+5` to `+50 credits`) when native captions exist, or `50 credits/min` when speech-to-text fallback runs because no native caption is available.
+  - **Profiles with recent posts, comments and search** use pages of 20 items. Apply platform caps before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results. A platform may return fewer items than the requested limit.
+- **Transcripts.** Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval. The estimate for this audio option includes retrieval and the first minute.
 - **Partial-failure isolation:** once a batch is accepted, failed items cost `0 credits` and do not abort healthy items.
 - **Free trial & top-ups:** eligible new accounts signing in with Google receive `2,000 credits` (`$0.20`). Prepaid top-up tiers:
-  - `$10` → `100,000 credits` (`0%` bonus)
-  - `$50` → `515,000 credits` (`+3%` bonus, `+15,000 credits`)
-  - `$200` → `2,160,000 credits` (`+8%` bonus, `+160,000 credits`)
-  - `$1,000` → `11,200,000 credits` (`+12%` bonus, `+1,200,000 credits`)
+  - $10 → 100,000 credits (0% bonus, 0 bonus credits)
+  - $50 → 515,000 credits (3% bonus, 15,000 bonus credits)
+  - $200 → 2,100,000 credits (5% bonus, 100,000 bonus credits)
+  - $1,000 → 10,700,000 credits (7% bonus, 700,000 bonus credits)
   - Top-ups are non-refundable except where required by law.
 
 ## 16-platform credit table (`1 credit = $0.0001`)
 
 | Platform | API ID | Status | Post | Profile only | Profile + posts (per 20) | Comments (per 20) | Search (per 20) | Transcript add-on | Guide |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| TikTok | `tiktok` | live | 10 | 10 | 20 | 10 | 20 | +5 | [tiktok-api](https://socialbatchapi.com/tiktok-api) |
-| Instagram | `instagram` | live | 5 | 10 | 20 | 15 | 15 | +35 | [instagram-api](https://socialbatchapi.com/instagram-api) |
-| YouTube | `youtube` | live | 10 | 5 | 25 | 5 | 5 | +10 | [youtube-api](https://socialbatchapi.com/youtube-api) |
-| Threads | `threads` | live | 15 | 15 | 35 | 35 | 30 | +50 | [threads-api](https://socialbatchapi.com/threads-api) |
-| Facebook | `facebook` | live | 5 | 15 | 45 | 35 | 35 | +35 | [facebook-api](https://socialbatchapi.com/facebook-api) |
-| X (Twitter) | `x` | live | 3 | 3 | 15 | 10 | 15 | +15 | [x-twitter-api](https://socialbatchapi.com/x-twitter-api) |
-| Reddit | `reddit` | live | 10 | 15 | 35 | 30 | 5 | +15 | [reddit-api](https://socialbatchapi.com/reddit-api) |
-| LinkedIn | `linkedin` | live | 15 | 15 | 85 | 20 | 210 | +50 | [linkedin-api](https://socialbatchapi.com/linkedin-api) |
-| Xiaohongshu | `xiaohongshu` | live (`search` paused) | 100 | 100 | 275 | 100 | 175 (paused) | +50 | [xiaohongshu-guide](https://socialbatchapi.com/rednote-xiaohongshu-api) |
-| Bilibili | `bilibili` | live | 10 | 10 | 20 | 10 | 10 | +15 | [bilibili-api](https://socialbatchapi.com/bilibili-api) |
-| Douyin | `douyin` | live | 10 | 20 | 20 | 10 | 175 | +10 | [douyin-api](https://socialbatchapi.com/douyin-api) |
-| Kuaishou | `kuaishou` | live | 20 | 35 | 100 | 20 | 140 | +50 | [kuaishou-api](https://socialbatchapi.com/kuaishou-api) |
-| WeChat Channels | `wechat_channels` | live | 120 | 175 | 350 | 175 | 175 | +50 | [wechat-channels-api](https://socialbatchapi.com/wechat-channels-api) |
-| WeChat Official Account | `wechat_mp` | paused | 100 | 175 | 315 | 120 | 140 | +50 | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
-| Weibo | `weibo` | live | 15 | 10 | 25 | 20 | 30 | +50 | [weibo-api](https://socialbatchapi.com/weibo-api) |
-| Zhihu | `zhihu` | live | 15 | 20 | 35 | 20 | 15 | +50 | [zhihu-api](https://socialbatchapi.com/zhihu-api) |
+| TikTok | `tiktok` | live | 30 | 30 | 60 | 35 | 55 | +10 | [tiktok-api](https://socialbatchapi.com/tiktok-api) |
+| Instagram | `instagram` | live | 10 | 30 | 55 | 40 | 30 | +90 | [instagram-api](https://socialbatchapi.com/instagram-api) |
+| YouTube | `youtube` | live | 30 | 10 | 60 | 10 | 75 | +30 | [youtube-api](https://socialbatchapi.com/youtube-api) |
+| Threads | `threads` | live | 30 | 30 | 80 | 55 | 75 | +50 | [threads-api](https://socialbatchapi.com/threads-api) |
+| Facebook | `facebook` | live | 10 | 30 | 115 | 90 | 90 | +90 | [facebook-api](https://socialbatchapi.com/facebook-api) |
+| X (Twitter) | `x` | live | 5 | 10 | 60 | 30 | 50 | +45 | [x-twitter-api](https://socialbatchapi.com/x-twitter-api) |
+| Reddit | `reddit` | live | 30 | 40 | 85 | 75 | 10 | +40 | [reddit-api](https://socialbatchapi.com/reddit-api) |
+| LinkedIn | `linkedin` | live | 40 | 40 | 225 | 30 | 560 | +50 | [linkedin-api](https://socialbatchapi.com/linkedin-api) |
+| Xiaohongshu | `xiaohongshu` | live | 260 | 260 | 725 | 260 | 465 | +310 | [xiaohongshu-guide](https://socialbatchapi.com/rednote-xiaohongshu-api) |
+| Bilibili | `bilibili` | live | 30 | 30 | 55 | 30 | 30 | +40 | [bilibili-api](https://socialbatchapi.com/bilibili-api) |
+| Douyin | `douyin` | live | 30 | 75 | 75 | 30 | 465 | +30 | [douyin-api](https://socialbatchapi.com/douyin-api) |
+| Kuaishou | `kuaishou` | live | 50 | 95 | 140 | 50 | 375 | +50 | [kuaishou-api](https://socialbatchapi.com/kuaishou-api) |
+| WeChat Channels | `wechat_channels` | live | 320 | 465 | 465 | 465 | 465 | +50 | [wechat-channels-api](https://socialbatchapi.com/wechat-channels-api) |
+| WeChat Official Account | `wechat_mp` | live | 260 | 465 | 840 | 315 | 465 | +50 | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
+| Weibo | `weibo` | live | 40 | 30 | 65 | 55 | 75 | +50 | [weibo-api](https://socialbatchapi.com/weibo-api) |
+| Zhihu | `zhihu` | live | 50 | 50 | 85 | 50 | 40 | +50 | [zhihu-api](https://socialbatchapi.com/zhihu-api) |
 
 ## Accepted URL and handle formats
 
@@ -91,7 +91,7 @@ That endpoint is the live source of truth and requires no API key; query it or `
 
 ### Xiaohongshu (`xiaohongshu`)
 
-Keyword search is temporarily paused on `xiaohongshu` (`paused_actions: ["search"]`); posts, profiles, and comments are live.
+[Export comments from five notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). With one successful page per note the sample costs 5 × 260 = 1,300 credits at the rates in this snapshot. Successful empty pages count. Failed items cost zero.
 
 - `https://www.xiaohongshu.com/explore/<note_id>`
 - `https://xhslink.com/...` (short share links resolved automatically)
@@ -124,7 +124,7 @@ Keyword search is temporarily paused on `xiaohongshu` (`paused_actions: ["search
 
 ### WeChat Official Account (`wechat_mp`)
 
-Temporarily paused (`available: false` in `GET /v1/pricing`): requests for this platform are rejected until it is re-enabled.
+Check current action availability in the [status feed](https://socialbatchapi.com/v1/status).
 
 - `https://mp.weixin.qq.com/s/<article_token>`
 - `https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=<biz_id>`

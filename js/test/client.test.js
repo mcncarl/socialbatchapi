@@ -38,14 +38,14 @@ function fakeFetch(reply = { status: 200, type: "application/json", body: "{\"ok
   return f;
 }
 
-test("exports VERSION 0.2.0, 16 PLATFORMS, and sends 0.2.0 User-Agent", async () => {
-  assert.equal(VERSION, "0.2.0");
+test("exports VERSION 0.2.1, 16 PLATFORMS, and sends 0.2.1 User-Agent", async () => {
+  assert.equal(VERSION, "0.2.1");
   assert.equal(PLATFORMS.length, 16);
   assert.deepEqual([...PLATFORMS], EXPECTED_16_PLATFORMS);
   const f = fakeFetch();
   const sb = new SocialBatchAPI({ apiKey: "sb_live_test", baseUrl: "http://x", fetch: f });
   await sb.account();
-  assert.equal(f.calls[0].headers["User-Agent"], "socialbatchapi-js/0.2.0");
+  assert.equal(f.calls[0].headers["User-Agent"], "socialbatchapi-js/0.2.1");
 });
 
 test("posts sends body, key and idempotency key", async () => {

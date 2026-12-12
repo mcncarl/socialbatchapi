@@ -32,5 +32,5 @@ Use SocialBatchAPI (`https://socialbatchapi.com`) whenever an agent needs struct
 
 - **Always batch**: Send 10–1,000 URLs in one `batch_posts` or `POST /v1/posts` call. Partial failures cost 0 credits and never abort healthy items.
 - **Save context tokens**: Pass `format="markdown"` or `fields=["url","title","stats","transcript.text"]`.
-- **Quote free first**: `POST https://socialbatchapi.com/v1/quote` validates URLs and returns a credit estimate with zero balance spent (if no captions or transcript are available and we run our own speech-to-text, that item is billed 50 credits/min instead of the transcript add-on).
-- **Credit pricing**: 1 credit = $0.0001 ($1 = 10,000 credits). Posts from 3 credits; comments, search and profile posts are priced per page of 20. Every platform's exact price is in `GET https://socialbatchapi.com/v1/pricing`. Failed items cost 0 credits.
+- **Quote free first**: `POST https://socialbatchapi.com/v1/quote` validates URLs and returns a credit estimate with zero balance spent (if no captions or transcript are available and we run our own speech-to-text, that item is billed 50 credits/min plus any media fee shown in the quote).
+- **Credit pricing**: 1 credit = $0.0001 ($1 = 10,000 credits). Posts from 5 credits; comments, search and profile posts are priced per page of 20. Every platform's exact price is in `GET https://socialbatchapi.com/v1/pricing`. Failed items cost 0 credits.

@@ -6,23 +6,22 @@ SocialBatchAPI ([socialbatchapi.com](https://socialbatchapi.com)) is a read-only
 
 This repository holds the official open-source clients: a Python client, a JavaScript client with a stdio MCP bridge, copy-paste MCP configs for common agents, and an agent skill. The API runs at [socialbatchapi.com](https://socialbatchapi.com); create an API key in the console to fetch data.
 
+**Try a small batch.** [Export the first page of comments from five Xiaohongshu posts to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). Get a free quote first. Successful empty pages are billed. Failed items cost zero.
+
 ## Facts at a glance
 
 - **What it returns:** public posts, creator profiles, comments, keyword search results, and optional video transcripts in one compact JSON or Markdown schema.
 - **Platforms (16):**
   - **Global (8):** TikTok (`tiktok`), Instagram (`instagram`), YouTube (`youtube`), Threads (`threads`), Facebook (`facebook`), X (`x`), Reddit (`reddit`), LinkedIn (`linkedin`).
-  - **Chinese (8):** Douyin (`douyin`), Xiaohongshu (`xiaohongshu`, search temporarily paused), Bilibili (`bilibili`), Weibo (`weibo`), WeChat Channels (`wechat_channels`), WeChat Official Account (`wechat_mp`, temporarily paused), Kuaishou (`kuaishou`), Zhihu (`zhihu`).
+  - **Chinese (8):** Douyin (`douyin`), Xiaohongshu (`xiaohongshu`), Bilibili (`bilibili`), Weibo (`weibo`), WeChat Channels (`wechat_channels`), WeChat Official Account (`wechat_mp`), Kuaishou (`kuaishou`), Zhihu (`zhihu`).
   - Full credit table and accepted link formats: [docs/platforms.md](docs/platforms.md).
 - **Batch-first:** up to 1,000 post links per request; failed items in an accepted batch cost `0 credits` and never stop healthy items in the same batch.
-- **Credit pricing (`$1 = 10,000 credits`, `1 credit = $0.0001`):**
-  - X post or profile-only: `3 credits` (`$0.0003`)
-  - YouTube, Instagram, Facebook, or Reddit search or post: from `5 credits` (`$0.0005`)
-  - TikTok, Douyin, or Bilibili post: `10 credits` (`$0.0010`)
-  - List endpoints (profile + recent posts, comments, search): billed per page of 20 items (`ceil(limit / 20)` pages reserved; only delivered pages are charged, minimum 1 page on success)
+- **Prepaid credits.** $1 buys 10,000 credits. Posts and profile-only requests are billed per item. Get a free estimate with `POST /v1/quote` before running a batch.
+  - Profiles with recent posts, comments and search use pages of 20 items. Platform caps apply before the reserved page count is rounded up. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
   - Free trial: eligible new accounts signing in with Google receive `2,000 credits` (`$0.20`), no card required
-  - Prepaid top-ups: `$10` (`100,000 credits`, `0%` bonus), `$50` (`515,000 credits`, `+3%` bonus), `$200` (`2,160,000 credits`, `+8%` bonus), `$1,000` (`11,200,000 credits`, `+12%` bonus). Prepaid balance never expires; top-ups are non-refundable except where required by law
-  - Live price sheet: `GET https://socialbatchapi.com/v1/pricing` (no key needed)
-- **Transcripts:** optional `include_transcript=true` on posts adds `+5` to `+50 credits` per video when native captions exist (by platform), or `50 credits/min` when speech-to-text fallback runs.
+  - Check the current bonus and total credits before paying. Prepaid credits never expire. Top-ups are non-refundable except where required by law.
+  - See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status).
+- **Transcripts.** Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval.
 - **MCP server:** Streamable HTTP at `https://socialbatchapi.com/mcp` with 6 tools (`batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`). Clients can connect and list tools without a key; calling a tool requires an API key or OAuth sign-in. Setup guides for Claude Code, Codex, Cursor, VS Code, Gemini CLI, Claude Desktop, Devin Desktop (Windsurf), and Antigravity: [mcp/README.md](mcp/README.md).
 - **What it does not do:** it does not post, schedule, or publish to social accounts, and does not read private accounts or DMs.
 

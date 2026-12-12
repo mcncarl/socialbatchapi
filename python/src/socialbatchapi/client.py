@@ -22,7 +22,7 @@ import urllib.request
 from typing import Any, Dict, Iterator, Literal, Mapping, Optional, Sequence, Tuple, Union
 
 DEFAULT_BASE_URL = "https://socialbatchapi.com"
-_USER_AGENT = "socialbatchapi-python/0.2.0"
+_USER_AGENT = "socialbatchapi-python/0.2.1"
 _TEXT_FORMATS = ("markdown", "jsonl", "csv")
 _DONE = ("completed", "failed", "cancelled")
 
@@ -125,10 +125,10 @@ class SocialBatchAPI:
     ) -> Any:
         """Fetch public post or video details (1–1,000 links, any mix of supported platforms).
 
-        Priced from 3 credits per post (X: 3 credits; Instagram/Facebook: 5 credits;
-        TikTok/YouTube/Reddit/Bilibili/Douyin: 10 credits; see `pricing()` for all 16 platforms).
-        `include_transcript=True` adds each video's transcript: +5 to +50 credits when native
-        captions exist, or 50 credits/min when speech-to-text fallback runs.
+        Call pricing() for current per-post rates and quote() for a batch estimate.
+        Captions and provider transcripts use the platform add-on. When SocialBatchAPI
+        transcribes audio, charges depend on duration. For Xiaohongshu the audio option
+        also includes a one-time media retrieval fee per video.
 
         In `format="json"`, returns `{"batch": {..., "charged_credits": int, "charged_usd": float},
         "items": [{..., "charged_credits": int, "result": {...}}]}`.
@@ -151,8 +151,8 @@ class SocialBatchAPI:
         """Fetch public creator profiles, optionally with recent posts (1–100 targets).
 
         A target is a profile URL or `platform:handle` (e.g. `"tiktok:@creator"`, `"x:@handle"`).
-        `include_posts=False` is billed per profile (from 3 credits on X); `include_posts=True`
-        is billed per delivered page of 20 posts (`limit` default 20, max 50).
+        With include_posts=False each profile is billed once. With include_posts=True,
+        billing is per page of 20 posts, with at least one page per successful result.
         JSON responses report `batch["charged_credits"]` and per-item `charged_credits`.
         """
         body = {"targets": list(targets), "include_posts": include_posts, "format": format, **extra}

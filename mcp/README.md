@@ -4,7 +4,7 @@
 - Auth header: `Authorization: Bearer sb_live_YOUR_API_KEY`
 - Get a key: https://socialbatchapi.com/console (eligible new accounts signing in with Google receive 2,000 free credits, worth $0.20)
 - Tools: `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`
-- Coverage: 16 social platforms (`$1 = 10,000 credits`, `1 credit = $0.0001`; posts from 3 credits; failed items cost 0 credits)
+- Across 16 platforms, $1 buys 10,000 credits. Failed items cost zero. See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status).
 
 Without a key, a client can still connect and list the tools; calling a tool requires a key (or OAuth sign-in in clients that support it). The snippets below match the step-by-step guides on the website as of 2026-12-11. Agent apps update their config formats periodically, so if a snippet stops working, check the linked guide.
 

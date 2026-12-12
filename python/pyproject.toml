@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "socialbatchapi"
-version = "0.2.0"
-description = "Python client for SocialBatchAPI: batch public posts, profiles, comments, search and transcripts across 16 social platforms ($1 = 10,000 credits, from 3 credits/post)."
+version = "0.2.1"
+description = "Python client for SocialBatchAPI: batch public posts, profiles, comments, search and transcripts across 16 social platforms."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

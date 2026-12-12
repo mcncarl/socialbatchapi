@@ -88,12 +88,12 @@ class OfflineTests(unittest.TestCase):
         _Recorder.reply = (200, "application/json", b'{"ok": true}')
 
     def test_version_and_16_platforms(self):
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.2.1")
         self.assertEqual(len(PLATFORMS), 16)
         self.assertEqual(PLATFORMS, EXPECTED_16_PLATFORMS)
         sb = SocialBatchAPI("sb_live_test", base_url=self.base)
         sb.account()
-        self.assertEqual(_Recorder.seen[0]["headers"]["User-Agent"], "socialbatchapi-python/0.2.0")
+        self.assertEqual(_Recorder.seen[0]["headers"]["User-Agent"], "socialbatchapi-python/0.2.1")
 
     def test_posts_sends_body_key_and_idempotency(self):
         sb = SocialBatchAPI("sb_live_test", base_url=self.base)

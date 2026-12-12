@@ -1,11 +1,11 @@
 // JavaScript client for SocialBatchAPI.
 // Batch public posts, creator profiles, comments, keyword search results, and optional video
 // transcripts across 16 global and Chinese social media platforms through one REST API.
-// Prepaid credits ($1 = 10,000 credits, 1 credit = $0.0001; from 3 credits per post; failed items cost 0 credits).
+// Use pricing() for per-platform rates. Failed items in an accepted batch cost zero.
 // Docs: https://socialbatchapi.com/docs   No dependencies; needs Node.js 18+ (global fetch) or a browser-like runtime.
 
 export const DEFAULT_BASE_URL = "https://socialbatchapi.com";
-export const VERSION = "0.2.0";
+export const VERSION = "0.2.1";
 export const PLATFORMS = Object.freeze([
   "tiktok",
   "instagram",
@@ -55,7 +55,7 @@ export class SocialBatchAPI {
 
   /**
    * Public post or video details (1–1,000 links across any mix of the 16 supported platforms).
-   * Priced from 3 credits per post ($1 = 10,000 credits); JSON responses include batch.charged_credits and item.charged_credits.
+   * Call pricing() for current rates. JSON responses include batch.charged_credits and item.charged_credits.
    */
   posts(urls, { includeTranscript = false, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     return this._action("/v1/posts", { urls, include_transcript: includeTranscript, format, ...extra }, fields, wait, idempotencyKey);

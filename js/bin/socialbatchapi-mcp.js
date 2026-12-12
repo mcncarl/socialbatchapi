@@ -14,7 +14,7 @@ import { createInterface } from "node:readline";
 
 const URL_ = (process.env.SOCIALBATCH_MCP_URL || "https://socialbatchapi.com/mcp").trim();
 const KEY = (process.env.SOCIALBATCH_API_KEY || "").trim();
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 
 let sessionId = null;
 let queue = Promise.resolve();

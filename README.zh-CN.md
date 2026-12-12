@@ -6,23 +6,22 @@ SocialBatchAPI（官网 [socialbatchapi.com](https://socialbatchapi.com)）是�
 
 本仓库存放官方开源客户端：Python 客户端、JavaScript 客户端（附 stdio MCP 桥）、主流 Agent 的 MCP 服务配置示例，以及一份 Agent Skill。接口运行在 [socialbatchapi.com](https://socialbatchapi.com)，获取数据需在控制台申请 API 密钥。
 
+**先试一次导出**　[把五篇小红书笔记的一级评论导出为 CSV](https://socialbatchapi.com/zh/answers/export-xiaohongshu-note-comments-to-excel)。先免费估价。每篇先取一页，成功空页也计费，失败项不扣费。
+
 ## 一眼看懂
 
 - **能获取什么：** 公开帖子、创作者主页、评论、关键词搜索结果与可选的视频文字稿，统一为一套精简的 JSON 或 Markdown 字段。
 - **平台（16 个）：**
   - **海外（8 个）：** TikTok（`tiktok`）、Instagram（`instagram`）、YouTube（`youtube`）、Threads（`threads`）、Facebook（`facebook`）、X（`x`）、Reddit（`reddit`）、LinkedIn（`linkedin`）。
-  - **国内（8 个）：** 抖音（`douyin`）、小红书（`xiaohongshu`，搜索暂停中）、B站（`bilibili`）、微博（`weibo`）、微信视频号（`wechat_channels`）、微信公众号（`wechat_mp`，暂停中）、快手（`kuaishou`）、知乎（`zhihu`）。
+  - **国内（8 个）：** 抖音（`douyin`）、小红书（`xiaohongshu`）、B站（`bilibili`）、微博（`weibo`）、微信视频号（`wechat_channels`）、微信公众号（`wechat_mp`）、快手（`kuaishou`）、知乎（`zhihu`）。
   - 各平台万分制积分价目表与支持链接格式见 [docs/platforms.md](docs/platforms.md)。
 - **批量优先：** 单次请求最多 1,000 条帖子链接；已受理批次中的失败项计 `0 credits`（`0 积分`），且不影响同批其余健康条目。
-- **万分制积分计费（`$1 = 10,000 credits`，`1 credit = $0.0001`）：**
-  - X 帖子或仅主页：`3 credits`（`$0.0003`）
-  - YouTube、Instagram、Facebook、Reddit 搜索或帖子：`5 credits`（`$0.0005`）起
-  - TikTok、抖音、B站帖子：`10 credits`（`$0.0010`）
-  - 列表类接口（主页含近期作品、评论、搜索）：按每页 20 条计费（请求时按 `ceil(limit / 20)` 预留页数，仅按实际交付页数扣费，成功项最少计 1 页）
+- **预付积分**　1 美元兑换 10,000 积分。帖子和仅主页按条计费。调用前可用 `POST /v1/quote` 免费估价。
+  - 主页含作品、评论和搜索按每页 20 条计。平台上限优先，预留页数按有效条数向上取整。实际交付几页就扣几页，每个成功项至少计一页。
   - 免费试用：符合条件的新用户通过 Google 验证首登赠 `2,000 credits`（`$0.20`），无需绑卡
-  - 预付充值：`$10`（`100,000 credits`，`0%` 加赠）、`$50`（`515,000 credits`，`+3%` 加赠）、`$200`（`2,160,000 credits`，`+8%` 加赠）、`$1,000`（`11,200,000 credits`，`+12%` 加赠）；预付余额永不过期，充值不退款（法律强制除外）
-  - 实时价目表：`GET https://socialbatchapi.com/v1/pricing`（无需密钥）
-- **文字稿：** 帖子请求开启 `include_transcript=true` 时，有原生字幕按平台加收 `+5` 至 `+50 credits`；无原生字幕启用语音转写时按 `50 credits/分钟` 计费。
+  - 充值前请核对当前档位与实际到账积分。预付余额永不过期。除法律另有要求外，充值不退款。
+  - 查询[实时价格与加赠](https://socialbatchapi.com/zh/pricing)、[API 价目表](https://socialbatchapi.com/v1/pricing)和[各平台状态](https://socialbatchapi.com/v1/status)。
+- **文字稿**　字幕和服务商现成文字稿按平台加收固定费用。由本服务进行的音频转写每开始一分钟计 50 积分。小红书音频转写另收每条视频 260 积分的媒体获取费。
 - **MCP 服务：** Streamable HTTP 地址 `https://socialbatchapi.com/mcp`，提供 6 个工具（`batch_posts`、`batch_profiles`、`batch_comments`、`batch_search`、`batch_status`、`account_balance`）。客户端不带密钥也能连接并列出工具，调用工具需 API 密钥或 OAuth 登录。Claude Code、Codex、Cursor、VS Code、Gemini CLI、Claude Desktop、Devin Desktop（Windsurf）、Antigravity 的接入方式见 [mcp/README.md](mcp/README.md)。
 - **不做什么：** 不代发帖、不定时发布，也不读取私密账号或私信。
 

@@ -1,7 +1,7 @@
 {
   "name": "socialbatchapi",
-  "version": "0.2.0",
-  "description": "JavaScript client and stdio MCP bridge for SocialBatchAPI: batch public posts, profiles, comments, search and transcripts across 16 social platforms ($1 = 10,000 credits, from 3 credits/post).",
+  "version": "0.2.1",
+  "description": "JavaScript client and stdio MCP bridge for SocialBatchAPI: batch public posts, profiles, comments, search and transcripts across 16 social platforms.",
   "type": "module",
   "main": "./index.js",
   "types": "./index.d.ts",

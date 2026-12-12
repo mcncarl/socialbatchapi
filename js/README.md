@@ -5,18 +5,16 @@ JavaScript client and stdio MCP bridge for [SocialBatchAPI](https://socialbatcha
 ## Supported platforms (16)
 
 - **Global (8):** `tiktok`, `instagram`, `youtube`, `threads`, `facebook`, `x`, `reddit`, `linkedin`
-- **Chinese (8):** `douyin`, `xiaohongshu` (search paused), `bilibili`, `weibo`, `wechat_channels`, `wechat_mp` (paused), `kuaishou`, `zhihu`
+- **Chinese (8):** `douyin`, `xiaohongshu`, `bilibili`, `weibo`, `wechat_channels`, `wechat_mp`, `kuaishou`, `zhihu`
 
 ## Credit pricing (`$1 = 10,000 credits`, `1 credit = $0.0001`)
 
-- X post or profile-only: `3 credits` (`$0.0003`)
-- YouTube / Instagram / Facebook / Reddit search or post: from `5 credits` (`$0.0005`)
-- TikTok / Douyin / Bilibili post: `10 credits` (`$0.0010`)
-- List actions (`profiles` with `includePosts: true`, `comments`, `search`): billed per page of 20 items (`ceil(limit / 20)` reserved, only delivered pages charged)
-- Transcripts (`includeTranscript: true` on `posts`): `+5` to `+50 credits` flat add-on when native captions exist, or `50 credits/min` speech-to-text fallback
+- Posts and profile-only lookups are billed per item. Use `pricing()` for current platform rates and `quote()` for a free estimate.
+- Profiles with recent posts, comments and search use pages of 20. Platform caps apply before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
+- Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval.
 - Failed items in an accepted batch cost `0 credits`
 - Free trial: eligible new accounts signing in with Google at [socialbatchapi.com/console](https://socialbatchapi.com/console) receive `2,000 credits` (`$0.20`), no card required
-- Top-up tiers: `$10` (`0%` bonus), `$50` (`+3%`), `$200` (`+8%`), `$1,000` (`+12%`); prepaid credits never expire and are non-refundable except where required by law
+- See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status). Prepaid credits never expire. Top-ups are non-refundable except where required by law.
 
 ## Install
 
