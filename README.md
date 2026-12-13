@@ -6,7 +6,7 @@ SocialBatchAPI ([socialbatchapi.com](https://socialbatchapi.com)) is a read-only
 
 This repository holds the official open-source clients: a Python client, a JavaScript client with a stdio MCP bridge, copy-paste MCP configs for common agents, and an agent skill. The API runs at [socialbatchapi.com](https://socialbatchapi.com); create an API key in the console to fetch data.
 
-**Try a small batch.** [Export the first page of comments from five Xiaohongshu posts to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). Get a free quote first. Successful empty pages are billed. Failed items cost zero.
+**Try a small batch.** [Export the first page of comments from five Xiaohongshu posts to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). At 500 credits per page, five notes cost 2,500 credits. With a full 2,000-credit trial, start with four notes. Get a free quote first. Successful empty pages are billed. Failed items cost zero.
 
 ## Facts at a glance
 

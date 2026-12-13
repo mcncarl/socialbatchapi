@@ -6,7 +6,7 @@ SocialBatchAPI（官网 [socialbatchapi.com](https://socialbatchapi.com)）是�
 
 本仓库存放官方开源客户端：Python 客户端、JavaScript 客户端（附 stdio MCP 桥）、主流 Agent 的 MCP 服务配置示例，以及一份 Agent Skill。接口运行在 [socialbatchapi.com](https://socialbatchapi.com)，获取数据需在控制台申请 API 密钥。
 
-**先试一次导出**　[把五篇小红书笔记的一级评论导出为 CSV](https://socialbatchapi.com/zh/answers/export-xiaohongshu-note-comments-to-excel)。先免费估价。每篇先取一页，成功空页也计费，失败项不扣费。
+**先试一次导出**　[把五篇小红书笔记的一级评论导出为 CSV](https://socialbatchapi.com/zh/answers/export-xiaohongshu-note-comments-to-excel)。每篇一页，每页 500 积分，五篇共 2,500 积分。若只用新用户的 2,000 赠分，可先试四篇。提交前先免费估价。每篇先取一页，成功空页也计费，失败项不扣费。
 
 ## 一眼看懂
 

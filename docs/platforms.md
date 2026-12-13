@@ -1,9 +1,11 @@
 # Platforms, credit pricing, and accepted inputs
 
-This snapshot uses prepaid credits ($1 = 10,000 credits) and was checked against [pricing](https://socialbatchapi.com/v1/pricing) and [status](https://socialbatchapi.com/v1/status) on 2026-12-12.
+This snapshot uses prepaid credits ($1 = 10,000 credits) and was checked against [pricing](https://socialbatchapi.com/v1/pricing) and [status](https://socialbatchapi.com/v1/status) on 2026-12-14.
 The public price sheet needs no key. Get a fresh estimate with `POST /v1/quote` before running a batch.
 
 ## Billing rules
+
+Use a fresh quote before submitting a batch. A quote does not lock a price. Batches already accepted retain their original prices.
 
 - **Exchange rate:** `$1 = 10,000 credits` (`1 credit = $0.0001`). No monthly subscription; prepaid balance never expires.
 - **Per-item vs. paged actions:**
@@ -22,22 +24,22 @@ The public price sheet needs no key. Get a fresh estimate with `POST /v1/quote` 
 
 | Platform | API ID | Status | Post | Profile only | Profile + posts (per 20) | Comments (per 20) | Search (per 20) | Transcript add-on | Guide |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| TikTok | `tiktok` | live | 30 | 30 | 60 | 35 | 55 | +10 | [tiktok-api](https://socialbatchapi.com/tiktok-api) |
-| Instagram | `instagram` | live | 10 | 30 | 55 | 40 | 30 | +90 | [instagram-api](https://socialbatchapi.com/instagram-api) |
-| YouTube | `youtube` | live | 30 | 10 | 60 | 10 | 75 | +30 | [youtube-api](https://socialbatchapi.com/youtube-api) |
-| Threads | `threads` | live | 30 | 30 | 80 | 55 | 75 | +50 | [threads-api](https://socialbatchapi.com/threads-api) |
-| Facebook | `facebook` | live | 10 | 30 | 115 | 90 | 90 | +90 | [facebook-api](https://socialbatchapi.com/facebook-api) |
-| X (Twitter) | `x` | live | 5 | 10 | 60 | 30 | 50 | +45 | [x-twitter-api](https://socialbatchapi.com/x-twitter-api) |
-| Reddit | `reddit` | live | 30 | 40 | 85 | 75 | 10 | +40 | [reddit-api](https://socialbatchapi.com/reddit-api) |
+| TikTok | `tiktok` | live | 30 | 30 | 60 | 35 | 70 | +10 | [tiktok-api](https://socialbatchapi.com/tiktok-api) |
+| Instagram | `instagram` | live | 25 | 50 | 55 | 90 | 70 | +90 | [instagram-api](https://socialbatchapi.com/instagram-api) |
+| YouTube | `youtube` | live | 30 | 25 | 60 | 40 | 75 | +30 | [youtube-api](https://socialbatchapi.com/youtube-api) |
+| Threads | `threads` | live | 50 | 50 | 80 | 55 | 75 | +50 | [threads-api](https://socialbatchapi.com/threads-api) |
+| Facebook | `facebook` | live | 10 | 30 | 285 | 260 | 90 | +90 | [facebook-api](https://socialbatchapi.com/facebook-api) |
+| X (Twitter) | `x` | live | 40 | 25 | 60 | 30 | 60 | +45 | [x-twitter-api](https://socialbatchapi.com/x-twitter-api) |
+| Reddit | `reddit` | live | 50 | 60 | 125 | 85 | 40 | +40 | [reddit-api](https://socialbatchapi.com/reddit-api) |
 | LinkedIn | `linkedin` | live | 40 | 40 | 225 | 30 | 560 | +50 | [linkedin-api](https://socialbatchapi.com/linkedin-api) |
-| Xiaohongshu | `xiaohongshu` | live | 260 | 260 | 725 | 260 | 465 | +310 | [xiaohongshu-guide](https://socialbatchapi.com/rednote-xiaohongshu-api) |
-| Bilibili | `bilibili` | live | 30 | 30 | 55 | 30 | 30 | +40 | [bilibili-api](https://socialbatchapi.com/bilibili-api) |
-| Douyin | `douyin` | live | 30 | 75 | 75 | 30 | 465 | +30 | [douyin-api](https://socialbatchapi.com/douyin-api) |
-| Kuaishou | `kuaishou` | live | 50 | 95 | 140 | 50 | 375 | +50 | [kuaishou-api](https://socialbatchapi.com/kuaishou-api) |
-| WeChat Channels | `wechat_channels` | live | 320 | 465 | 465 | 465 | 465 | +50 | [wechat-channels-api](https://socialbatchapi.com/wechat-channels-api) |
-| WeChat Official Account | `wechat_mp` | live | 260 | 465 | 840 | 315 | 465 | +50 | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
-| Weibo | `weibo` | live | 40 | 30 | 65 | 55 | 75 | +50 | [weibo-api](https://socialbatchapi.com/weibo-api) |
-| Zhihu | `zhihu` | live | 50 | 50 | 85 | 50 | 40 | +50 | [zhihu-api](https://socialbatchapi.com/zhihu-api) |
+| Xiaohongshu | `xiaohongshu` | live | 260 | 500 | 725 | 500 | 465 | +310 | [xiaohongshu-guide](https://socialbatchapi.com/rednote-xiaohongshu-api) |
+| Bilibili | `bilibili` | live | 30 | 50 | 55 | 50 | 50 | +40 | [bilibili-api](https://socialbatchapi.com/bilibili-api) |
+| Douyin | `douyin` | live | 50 | 75 | 100 | 50 | 590 | +30 | [douyin-api](https://socialbatchapi.com/douyin-api) |
+| Kuaishou | `kuaishou` | live | 60 | 95 | 140 | 85 | 375 | +50 | [kuaishou-api](https://socialbatchapi.com/kuaishou-api) |
+| WeChat Channels | `wechat_channels` | live | 540 | 465 | 465 | 580 | 465 | +50 | [wechat-channels-api](https://socialbatchapi.com/wechat-channels-api) |
+| WeChat Official Account | `wechat_mp` | live | 260 | 500 | 840 | 315 | 580 | +50 | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
+| Weibo | `weibo` | live | 40 | 30 | 65 | 55 | 85 | +50 | [weibo-api](https://socialbatchapi.com/weibo-api) |
+| Zhihu | `zhihu` | live | 60 | 50 | 110 | 50 | 60 | +50 | [zhihu-api](https://socialbatchapi.com/zhihu-api) |
 
 ## Accepted URL and handle formats
 
@@ -67,6 +69,8 @@ The public price sheet needs no key. Get a fresh estimate with `POST /v1/quote` 
 
 ### Facebook (`facebook`)
 
+For Facebook video search, use an explicit hashtag such as `#footballreels`. Free-text search is currently limited. A matching page may contain fewer than 20 videos.
+
 - `https://www.facebook.com/reel/<reel_id>`
 - `https://www.facebook.com/watch/?v=<video_id>`
 - `https://www.facebook.com/<page_slug>` or `facebook:<page_slug>`
@@ -91,7 +95,7 @@ The public price sheet needs no key. Get a fresh estimate with `POST /v1/quote` 
 
 ### Xiaohongshu (`xiaohongshu`)
 
-[Export comments from five notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). With one successful page per note the sample costs 5 × 260 = 1,300 credits at the rates in this snapshot. Successful empty pages count. Failed items cost zero.
+[Export comments from five notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). With one successful page per note the sample costs 5 × 500 = 2,500 credits. A full 2,000-credit trial covers four notes at one page each. Successful empty pages count. Failed items cost zero.
 
 - `https://www.xiaohongshu.com/explore/<note_id>`
 - `https://xhslink.com/...` (short share links resolved automatically)
