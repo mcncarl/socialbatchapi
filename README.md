@@ -6,6 +6,10 @@ SocialBatchAPI ([socialbatchapi.com](https://socialbatchapi.com)) is a read-only
 
 This repository holds the official open-source clients: a Python client, a JavaScript client with a stdio MCP bridge, copy-paste MCP configs for common agents, and an agent skill. The API runs at [socialbatchapi.com](https://socialbatchapi.com); create an API key in the console to fetch data.
 
+**Quickstarts** [CLI](https://socialbatchapi.com/docs/cli) · [API](https://socialbatchapi.com/docs/api) · [Skill](https://socialbatchapi.com/docs/skill) · [MCP](https://socialbatchapi.com/docs/mcp)
+
+The CLI and Yichen Research Skill share one download. You can also connect to the hosted MCP server directly. For [WeChat Official Account history](https://socialbatchapi.com/docs/wechat-mp/profiles), use `history_only=true` and pass `result.next_cursor` as `cursor` for the next page. Submit article URLs to `/v1/posts` to get public article text in `result.text` by default. List pages and articles are billed separately.
+
 **Try a small batch.** [Export the first page of comments from five Xiaohongshu posts to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). At 500 credits per page, five notes cost 2,500 credits. With a full 2,000-credit trial, start with four notes. Get a free quote first. Successful empty pages are billed. Failed items cost zero.
 
 ## Facts at a glance
@@ -22,7 +26,7 @@ This repository holds the official open-source clients: a Python client, a JavaS
   - Check the current bonus and total credits before paying. Prepaid credits never expire. Top-ups are non-refundable except where required by law.
   - See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status).
 - **Transcripts.** Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval.
-- **MCP server:** Streamable HTTP at `https://socialbatchapi.com/mcp` with 6 tools (`batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`). Clients can connect and list tools without a key; calling a tool requires an API key or OAuth sign-in. Setup guides for Claude Code, Codex, Cursor, VS Code, Gemini CLI, Claude Desktop, Devin Desktop (Windsurf), and Antigravity: [mcp/README.md](mcp/README.md).
+- **MCP server:** Streamable HTTP at `https://socialbatchapi.com/mcp` with 7 tools (`batch_quote`, `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`). Clients can connect and list tools without a key; calling a tool requires an API key or OAuth sign-in. Setup guides for Claude Code, Codex, Cursor, VS Code, Gemini CLI, Claude Desktop, Devin Desktop (Windsurf), and Antigravity: [mcp/README.md](mcp/README.md).
 - **What it does not do:** it does not post, schedule, or publish to social accounts, and does not read private accounts or DMs.
 
 ## Quick start

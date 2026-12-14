@@ -15,7 +15,7 @@ Use SocialBatchAPI (`https://socialbatchapi.com`) whenever an agent needs struct
   - Header: `Authorization: Bearer $SOCIALBATCH_API_KEY` (or `x-api-key`)
 - **Free trial**: Sign in at `https://socialbatchapi.com/console` for 2,000 free credits if eligible (one per person; no card, batch & MCP unlocked).
 
-## 6 MCP Tools
+## 7 MCP Tools
 
 1. `batch_posts(urls, include_transcript=false, fields?, format="json"|"markdown", wait=true)` — 1–1,000 post/video URLs from supported platforms.
 2. `batch_profiles(targets, include_posts=true, limit=20, format="json"|"markdown")` — 1–100 profile URLs or `platform:@handle` (bio + recent posts in 1 call).
@@ -23,6 +23,9 @@ Use SocialBatchAPI (`https://socialbatchapi.com`) whenever an agent needs struct
 4. `batch_search(queries=[{platform, query}], limit=20, format="json"|"markdown")` — 1–50 platform+keyword searches.
 5. `batch_status(batch_id, limit=50, offset=0, format="json"|"markdown")` — Poll or paginate async batches.
 6. `account_balance()` — Free: credit balance & live platform price sheet.
+7. `batch_quote(action, …)` — Free estimate for the same inputs and limits as the requested batch. Requires authentication. Show the estimate and initial hold and obtain approval before fetching.
+
+For [WeChat Official Account history](https://socialbatchapi.com/docs/wechat-mp/profiles), use `batch_profiles` with `history_only=true` and a `wechat_mp:gh_...` target. Pass `result.next_cursor` as `cursor` for the same target and limit within 24 hours. Only `history_status=end` confirms the end of the available list. Submit article URLs to `batch_posts` for public text in `result.text` by default. History pages and article details are billed separately.
 
 ## Platforms (16 guides)
 

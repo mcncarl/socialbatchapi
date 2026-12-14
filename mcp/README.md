@@ -3,7 +3,8 @@
 - Endpoint: `https://socialbatchapi.com/mcp` (Streamable HTTP)
 - Auth header: `Authorization: Bearer sb_live_YOUR_API_KEY`
 - Get a key: https://socialbatchapi.com/console (eligible new accounts signing in with Google receive 2,000 free credits, worth $0.20)
-- Tools: `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`
+- Tools: `batch_quote`, `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`
+- Use `batch_quote` to check the estimated charge and initial hold before a paid batch. The tool requires authentication and costs zero credits. See the [MCP guide](https://socialbatchapi.com/docs/mcp).
 - Check the [platform rates](https://github.com/mcncarl/socialbatchapi/blob/main/docs/platforms.md) before starting a new batch. Previously accepted batches retain their original prices.
 - Across 16 platforms, $1 buys 10,000 credits. Failed items cost zero. See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status).
 

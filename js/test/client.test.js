@@ -194,12 +194,15 @@ test("live: stdio bridge lists tools and calls account_balance with a key", { sk
     { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "account_balance", arguments: {} } },
     "not json",
   ];
+  const expectedTools = [
+    "account_balance", "batch_comments", "batch_posts", "batch_profiles", "batch_quote", "batch_search", "batch_status"
+  ];
   const withKey = await runBridge({ SOCIALBATCH_MCP_URL: url, SOCIALBATCH_API_KEY: process.env.SOCIALBATCH_TEST_KEY }, msgs);
   assert.deepEqual(withKey.map((m) => m.id), [1, 2, 3, null]);
-  assert.equal(withKey[1].result.tools.length, 6);
+  assert.deepEqual(withKey[1].result.tools.map((tool) => tool.name).sort(), expectedTools);
   assert.ok(withKey[2].result && !withKey[2].result.isError, JSON.stringify(withKey[2]));
   assert.equal(withKey[3].error.code, -32700);
   const noKey = await runBridge({ SOCIALBATCH_MCP_URL: url, SOCIALBATCH_API_KEY: "" }, msgs.slice(0, 4));
-  assert.equal(noKey[1].result.tools.length, 6);
+  assert.deepEqual(noKey[1].result.tools.map((tool) => tool.name).sort(), expectedTools);
   assert.match(noKey[2].error.message, /401/);
 });
