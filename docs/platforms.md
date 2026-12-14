@@ -10,7 +10,8 @@ Use a fresh quote before submitting a batch. A quote does not lock a price. Batc
 - **Exchange rate:** `$1 = 10,000 credits` (`1 credit = $0.0001`). No monthly subscription; prepaid balance never expires.
 - **Per-item vs. paged actions:**
   - **Post** and **Profile only** (`include_posts=false`) are billed per item.
-  - **Profiles with recent posts, comments and search** use pages of 20 items. Apply platform caps before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results. A platform may return fewer items than the requested limit.
+  - WeChat Official Accounts support article content (275 credits), engagement metrics (260) and top-level comments (315) per article. Only delivered products are charged. Empty comments are free. Nested replies are excluded. Use [REST](https://socialbatchapi.com/docs/wechat-mp/profiles) with `products` to include discovery and automatic paging for 4–100 articles per account.
+  - Except for WeChat article products and comments, **profiles with recent posts, comments and search** use pages of 20 items. Apply platform caps before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results. A platform may return fewer items than the requested limit.
 - **Transcripts.** Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval. The estimate for this audio option includes retrieval and the first minute.
 - **Partial-failure isolation:** once a batch is accepted, failed items cost `0 credits` and do not abort healthy items.
 - **Free trial & top-ups:** eligible new accounts signing in with Google receive `2,000 credits` (`$0.20`). Prepaid top-up tiers:
@@ -37,7 +38,7 @@ Use a fresh quote before submitting a batch. A quote does not lock a price. Batc
 | Douyin | `douyin` | live | 50 | 75 | 100 | 50 | 590 | +30 | [douyin-api](https://socialbatchapi.com/douyin-api) |
 | Kuaishou | `kuaishou` | live | 60 | 95 | 140 | 85 | 375 | +50 | [kuaishou-api](https://socialbatchapi.com/kuaishou-api) |
 | WeChat Channels | `wechat_channels` | live | 540 | 465 | 465 | 580 | 465 | +50 | [wechat-channels-api](https://socialbatchapi.com/wechat-channels-api) |
-| WeChat Official Account | `wechat_mp` | live | 260 | 500 | 840 | 315 | 580 | +50 | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
+| WeChat Official Account | `wechat_mp` | live | 275 | 500 | 840 | 315 per article | 580 | +50 | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
 | Weibo | `weibo` | live | 40 | 30 | 65 | 55 | 85 | +50 | [weibo-api](https://socialbatchapi.com/weibo-api) |
 | Zhihu | `zhihu` | live | 60 | 50 | 110 | 50 | 60 | +50 | [zhihu-api](https://socialbatchapi.com/zhihu-api) |
 
@@ -127,6 +128,14 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 - `POST /v1/search` with `platform="wechat_channels"` and keyword query
 
 ### WeChat Official Account (`wechat_mp`)
+
+For a free estimate, send the following JSON to `POST /v1/quote` after replacing the account ID. All three products together cost 850 credits per delivered article. A 20-article order reserves 17,000 credits. The per-article price is the same for a single link and for any supported account order size.
+
+```json
+{"action":"profile","target":"wechat_mp:gh_example","limit":20,"products":["content","metrics","comments"]}
+```
+
+After approval, use `POST /v1/profiles` with the same fields except `action`. For a single link use `POST /v1/posts` with `url` and `products`. Check `result.articles` for each delivery and charge. For an account, pass `result.next_cursor` as `cursor` within 24 hours using the same target, products and limit. Each continuation is a new order. Only `history_status=end` confirms the accessible feed has ended. Without products, directory-only requests retain their page price.
 
 Check current action availability in the [status feed](https://socialbatchapi.com/v1/status).
 

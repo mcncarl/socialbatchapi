@@ -11,7 +11,8 @@ JavaScript client and stdio MCP bridge for [SocialBatchAPI](https://socialbatcha
 
 - Check the [platform rates](https://github.com/mcncarl/socialbatchapi/blob/main/docs/platforms.md) before starting a new batch. Previously accepted batches retain their original prices.
 - Posts and profile-only lookups are billed per item. Use `pricing()` for current platform rates and `quote()` for a free estimate.
-- Profiles with recent posts, comments and search use pages of 20. Platform caps apply before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
+- WeChat Official Accounts support article content (275 credits), engagement metrics (260) and top-level comments (315) per article. Only delivered products are charged. Empty comments are free. Nested replies are excluded. Use [REST](https://socialbatchapi.com/docs/wechat-mp/profiles) with `products` to include discovery and automatic paging for 4–100 articles per account.
+- Except for WeChat article products and comments, profiles with recent posts, comments and search use pages of 20. Platform caps apply before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
 - Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval.
 - Failed items in an accepted batch cost `0 credits`
 - Free trial: eligible new accounts signing in with Google at [socialbatchapi.com/console](https://socialbatchapi.com/console) receive `2,000 credits` (`$0.20`), no card required

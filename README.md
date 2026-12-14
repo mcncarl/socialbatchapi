@@ -21,7 +21,8 @@ The CLI and Yichen Research Skill share one download. You can also connect to th
   - Full credit table and accepted link formats: [docs/platforms.md](docs/platforms.md).
 - **Batch-first:** up to 1,000 post links per request; failed items in an accepted batch cost `0 credits` and never stop healthy items in the same batch.
 - **Prepaid credits.** $1 buys 10,000 credits. Posts and profile-only requests are billed per item. Get a free estimate with `POST /v1/quote` before running a batch.
-  - Profiles with recent posts, comments and search use pages of 20 items. Platform caps apply before the reserved page count is rounded up. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
+  - WeChat Official Accounts support article content (275 credits), engagement metrics (260) and top-level comments (315) per article. Only delivered products are charged. Empty comments are free. Nested replies are excluded. Use [REST](https://socialbatchapi.com/docs/wechat-mp/profiles) with `products` to include discovery and automatic paging for 4–100 articles per account.
+  - Except for WeChat article products and comments, profiles with recent posts, comments and search use pages of 20 items. Platform caps apply before the reserved page count is rounded up. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
   - Free trial: eligible new accounts signing in with Google receive `2,000 credits` (`$0.20`), no card required
   - Check the current bonus and total credits before paying. Prepaid credits never expire. Top-ups are non-refundable except where required by law.
   - See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status).
