@@ -1,5 +1,7 @@
 # SocialBatchAPI
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mcncarl-socialbatchapi-9c31066b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mcncarl-socialbatchapi-9c31066b)
+
 [English](README.md) | 简体中文
 
 SocialBatchAPI（官网 [socialbatchapi.com](https://socialbatchapi.com)）是面向 16 大海内外社交媒体平台公开数据的只读 REST API 与 Streamable HTTP MCP 服务。

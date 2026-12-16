@@ -1,5 +1,7 @@
 # SocialBatchAPI
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mcncarl-socialbatchapi-9c31066b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mcncarl-socialbatchapi-9c31066b)
+
 English | [简体中文](README.zh-CN.md)
 
 SocialBatchAPI ([socialbatchapi.com](https://socialbatchapi.com)) is a read-only REST API and Streamable HTTP MCP server for public data across 16 global and Chinese social media platforms.
