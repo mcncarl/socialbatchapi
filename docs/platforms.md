@@ -14,7 +14,7 @@ Use a fresh quote before submitting a batch. A quote does not lock a price. Batc
   - Except for WeChat article products and comments, **profiles with recent posts, comments and search** use pages of 20 items. Apply platform caps before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results. A platform may return fewer items than the requested limit.
 - **Transcripts.** Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval. The estimate for this audio option includes retrieval and the first minute.
 - **Partial-failure isolation:** once a batch is accepted, failed items cost `0 credits` and do not abort healthy items.
-- **Free trial & top-ups:** eligible new accounts signing in with Google receive `2,000 credits` (`$0.20`). Prepaid top-up tiers:
+- **Free trial & top-ups:** eligible new accounts receive `5,000 credits` (`$0.50`). The [sign-up page](https://socialbatchapi.com/console) shows which sign-in options qualify. Prepaid top-up tiers:
   - $10 → 100,000 credits (0% bonus, 0 bonus credits)
   - $50 → 515,000 credits (3% bonus, 15,000 bonus credits)
   - $200 → 2,100,000 credits (5% bonus, 100,000 bonus credits)
@@ -96,7 +96,7 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 
 ### Xiaohongshu (`xiaohongshu`)
 
-[Export comments from five notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). With one successful page per note the sample costs 5 × 500 = 2,500 credits. A full 2,000-credit trial covers four notes at one page each. Successful empty pages count. Failed items cost zero.
+[Export comments from five notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). With one page per note the sample costs 5 × 500 = 2,500 credits, half of what an eligible new account gets for free. Notes without comments and failed items cost zero.
 
 - `https://www.xiaohongshu.com/explore/<note_id>`
 - `https://xhslink.com/...` (short share links resolved automatically)

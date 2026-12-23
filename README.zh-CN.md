@@ -10,7 +10,7 @@ SocialBatchAPI（官网 [socialbatchapi.com](https://socialbatchapi.com)）是�
 
 CLI 和 Yichen Research Skill 共用一个下载包。使用云端 MCP 可以直接连接。抓取[公众号历史文章](https://socialbatchapi.com/zh/docs/wechat-mp/profiles)时，用 `history_only=true` 获取列表，将 `result.next_cursor` 传给下一页的 `cursor`。把文章链接交给 `/v1/posts`，默认从 `result.text` 读取公开正文。列表和文章分别计费。
 
-**先试一次导出**　[把五篇小红书笔记的一级评论导出为 CSV](https://socialbatchapi.com/zh/answers/export-xiaohongshu-note-comments-to-excel)。每篇一页，每页 500 积分，五篇共 2,500 积分。若只用新用户的 2,000 赠分，可先试四篇。提交前先免费估价。每篇先取一页，成功空页也计费，失败项不扣费。
+**先试一次导出**　[把五篇小红书笔记的一级评论导出为 CSV](https://socialbatchapi.com/zh/answers/export-xiaohongshu-note-comments-to-excel)。每篇一页，每页 500 积分，五篇共 2,500 积分，新账户送的积分用掉一半。提交前先免费估价。没有评论的笔记和失败项不扣费。
 
 ## 一眼看懂
 
@@ -23,7 +23,7 @@ CLI 和 Yichen Research Skill 共用一个下载包。使用云端 MCP 可以直
 - **预付积分**　1 美元兑换 10,000 积分。帖子和仅主页按条计费。调用前可用 `POST /v1/quote` 免费估价。
   - 微信公众号可按篇选购正文（275 积分）、互动统计（260 积分）和一级留言（315 积分）。只收成功交付的项目，空留言免费，不含楼中楼。使用 [REST 接口](https://socialbatchapi.com/zh/docs/wechat-mp/profiles)传入 `products`，按账号选购 4–100 篇已含目录和自动翻页。
   - 除公众号按篇选购和留言外，主页含作品、评论和搜索按每页 20 条计。平台上限优先，预留页数按有效条数向上取整。实际交付几页就扣几页，每个成功项至少计一页。
-  - 免费试用：符合条件的新用户通过 Google 验证首登赠 `2,000 credits`（`$0.20`），无需绑卡
+  - 免费试用：符合条件的新账户送 `5,000 积分`（`$0.50`），无需绑卡。哪些注册方式送，看[注册页](https://socialbatchapi.com/zh/console)
   - 充值前请核对当前档位与实际到账积分。预付余额永不过期。除法律另有要求外，充值不退款。
   - 查询[实时价格与加赠](https://socialbatchapi.com/zh/pricing)、[API 价目表](https://socialbatchapi.com/v1/pricing)和[各平台状态](https://socialbatchapi.com/v1/status)。
 - **文字稿**　字幕和服务商现成文字稿按平台加收固定费用。由本服务进行的音频转写每开始一分钟计 50 积分。小红书音频转写另收每条视频 260 积分的媒体获取费。

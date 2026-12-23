@@ -13,7 +13,7 @@ Use SocialBatchAPI (`https://socialbatchapi.com`) whenever an agent needs struct
   - Header: `Authorization: Bearer $SOCIALBATCH_API_KEY`
 - **REST Base URL**: `https://socialbatchapi.com/v1`
   - Header: `Authorization: Bearer $SOCIALBATCH_API_KEY` (or `x-api-key`)
-- **Free trial**: Sign in at `https://socialbatchapi.com/console` for 2,000 free credits if eligible (one per person; no card, batch & MCP unlocked).
+- **Free trial**: Sign in at `https://socialbatchapi.com/console` for 5,000 free credits if eligible (one per person; no card, batch & MCP unlocked). The page shows which sign-in options qualify.
 
 ## 7 MCP Tools
 

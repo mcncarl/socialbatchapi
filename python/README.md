@@ -15,7 +15,7 @@ Python client for [SocialBatchAPI](https://socialbatchapi.com): batch public pos
 - Except for WeChat article products and comments, profiles with recent posts, comments and search use pages of 20. Platform caps apply before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
 - Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval.
 - Failed items in an accepted batch cost `0 credits`
-- Free trial: eligible new accounts signing in with Google at [socialbatchapi.com/console](https://socialbatchapi.com/console) receive `2,000 credits` (`$0.20`), no card required
+- Free trial: eligible new accounts receive `5,000 credits` (`$0.50`), no card required. The [sign-up page](https://socialbatchapi.com/console) shows which sign-in options qualify
 - See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status). Prepaid credits never expire. Top-ups are non-refundable except where required by law.
 
 ## Install

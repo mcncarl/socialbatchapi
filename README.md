@@ -10,7 +10,7 @@ This repository holds the official open-source clients: a Python client, a JavaS
 
 The CLI and Yichen Research Skill share one download. You can also connect to the hosted MCP server directly. For [WeChat Official Account history](https://socialbatchapi.com/docs/wechat-mp/profiles), use `history_only=true` and pass `result.next_cursor` as `cursor` for the next page. Submit article URLs to `/v1/posts` to get public article text in `result.text` by default. List pages and articles are billed separately.
 
-**Try a small batch.** [Export the first page of comments from five Xiaohongshu posts to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). At 500 credits per page, five notes cost 2,500 credits. With a full 2,000-credit trial, start with four notes. Get a free quote first. Successful empty pages are billed. Failed items cost zero.
+**Try a small batch.** [Export the first page of comments from five Xiaohongshu posts to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). At 500 credits per page, five notes cost 2,500 credits, half of what an eligible new account gets for free. Get a free quote first. Notes without comments and failed items cost zero.
 
 ## Facts at a glance
 
@@ -23,7 +23,7 @@ The CLI and Yichen Research Skill share one download. You can also connect to th
 - **Prepaid credits.** $1 buys 10,000 credits. Posts and profile-only requests are billed per item. Get a free estimate with `POST /v1/quote` before running a batch.
   - WeChat Official Accounts support article content (275 credits), engagement metrics (260) and top-level comments (315) per article. Only delivered products are charged. Empty comments are free. Nested replies are excluded. Use [REST](https://socialbatchapi.com/docs/wechat-mp/profiles) with `products` to include discovery and automatic paging for 4–100 articles per account.
   - Except for WeChat article products and comments, profiles with recent posts, comments and search use pages of 20 items. Platform caps apply before the reserved page count is rounded up. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results.
-  - Free trial: eligible new accounts signing in with Google receive `2,000 credits` (`$0.20`), no card required
+  - Free trial: eligible new accounts receive `5,000 credits` (`$0.50`), no card required. The [sign-up page](https://socialbatchapi.com/console) shows which sign-in options qualify
   - Check the current bonus and total credits before paying. Prepaid credits never expire. Top-ups are non-refundable except where required by law.
   - See [live prices](https://socialbatchapi.com/v1/pricing), [top-up options](https://socialbatchapi.com/pricing) and [platform status](https://socialbatchapi.com/v1/status).
 - **Transcripts.** Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval.
