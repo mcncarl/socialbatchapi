@@ -1,46 +1,27 @@
-# Platforms, credit pricing, and accepted inputs
+# 16 个平台各认哪些链接 / Platforms and accepted links
 
-This snapshot uses prepaid credits ($1 = 10,000 credits) and was checked against [pricing](https://socialbatchapi.com/v1/pricing) and [status](https://socialbatchapi.com/v1/status) on 2026-12-14.
-The public price sheet needs no key. Get a fresh estimate with `POST /v1/quote` before running a batch.
+价格会变，这里不写死。看[价格页](https://socialbatchapi.com/zh/pricing)，或者用 `POST /v1/quote` 免费估价。
 
-## Billing rules
+Prices change, so they are not listed here. See [live prices](https://socialbatchapi.com/pricing) ([JSON](https://socialbatchapi.com/v1/pricing)) and [platform status](https://socialbatchapi.com/v1/status), or get a free estimate with `POST /v1/quote`.
 
-Use a fresh quote before submitting a batch. A quote does not lock a price. Batches already accepted retain their original prices.
-
-- **Exchange rate:** `$1 = 10,000 credits` (`1 credit = $0.0001`). No monthly subscription; prepaid balance never expires.
-- **Per-item vs. paged actions:**
-  - **Post** and **Profile only** (`include_posts=false`) are billed per item.
-  - WeChat Official Accounts support article content (275 credits), engagement metrics (260) and top-level comments (315) per article. Only delivered products are charged. Empty comments are free. Nested replies are excluded. Use [REST](https://socialbatchapi.com/docs/wechat-mp/profiles) with `products` to include discovery and automatic paging for 4–100 articles per account.
-  - Except for WeChat article products and comments, **profiles with recent posts, comments and search** use pages of 20 items. Apply platform caps before rounding up the number of pages to reserve. Charges cover the pages delivered, with a minimum of one page for every successful item, including empty results. A platform may return fewer items than the requested limit.
-- **Transcripts.** Captions and ready-made provider transcripts use a flat platform add-on. Audio transcription by SocialBatchAPI costs 50 credits per started minute. For Xiaohongshu audio transcription, add 260 credits once per video for media retrieval. The estimate for this audio option includes retrieval and the first minute.
-- **Partial-failure isolation:** once a batch is accepted, failed items cost `0 credits` and do not abort healthy items.
-- **Free trial & top-ups:** eligible new accounts receive `5,000 credits` (`$0.50`). The [sign-up page](https://socialbatchapi.com/console) shows which sign-in options qualify. Prepaid top-up tiers:
-  - $10 → 100,000 credits (0% bonus, 0 bonus credits)
-  - $50 → 515,000 credits (3% bonus, 15,000 bonus credits)
-  - $200 → 2,100,000 credits (5% bonus, 100,000 bonus credits)
-  - $1,000 → 10,700,000 credits (7% bonus, 700,000 bonus credits)
-  - Top-ups are non-refundable except where required by law.
-
-## 16-platform credit table (`1 credit = $0.0001`)
-
-| Platform | API ID | Status | Post | Profile only | Profile + posts (per 20) | Comments (per 20) | Search (per 20) | Transcript add-on | Guide |
-|---|---|---|---:|---:|---:|---:|---:|---:|---|
-| TikTok | `tiktok` | live | 30 | 30 | 60 | 35 | 70 | +10 | [tiktok-api](https://socialbatchapi.com/tiktok-api) |
-| Instagram | `instagram` | live | 25 | 50 | 55 | 90 | 70 | +90 | [instagram-api](https://socialbatchapi.com/instagram-api) |
-| YouTube | `youtube` | live | 30 | 25 | 60 | 40 | 75 | +30 | [youtube-api](https://socialbatchapi.com/youtube-api) |
-| Threads | `threads` | live | 50 | 50 | 80 | 55 | 75 | +50 | [threads-api](https://socialbatchapi.com/threads-api) |
-| Facebook | `facebook` | live | 10 | 30 | 285 | 260 | 90 | +90 | [facebook-api](https://socialbatchapi.com/facebook-api) |
-| X (Twitter) | `x` | live | 40 | 25 | 60 | 30 | 60 | +45 | [x-twitter-api](https://socialbatchapi.com/x-twitter-api) |
-| Reddit | `reddit` | live | 50 | 60 | 125 | 85 | 40 | +40 | [reddit-api](https://socialbatchapi.com/reddit-api) |
-| LinkedIn | `linkedin` | live | 40 | 40 | 225 | 30 | 560 | +50 | [linkedin-api](https://socialbatchapi.com/linkedin-api) |
-| Xiaohongshu | `xiaohongshu` | live | 260 | 500 | 725 | 500 | 465 | +310 | [xiaohongshu-guide](https://socialbatchapi.com/rednote-xiaohongshu-api) |
-| Bilibili | `bilibili` | live | 30 | 50 | 55 | 50 | 50 | +40 | [bilibili-api](https://socialbatchapi.com/bilibili-api) |
-| Douyin | `douyin` | live | 50 | 75 | 100 | 50 | 590 | +30 | [douyin-api](https://socialbatchapi.com/douyin-api) |
-| Kuaishou | `kuaishou` | live | 60 | 95 | 140 | 85 | 375 | +50 | [kuaishou-api](https://socialbatchapi.com/kuaishou-api) |
-| WeChat Channels | `wechat_channels` | live | 540 | 465 | 465 | 580 | 465 | +50 | [wechat-channels-api](https://socialbatchapi.com/wechat-channels-api) |
-| WeChat Official Account | `wechat_mp` | live | 275 | 500 | 840 | 315 per article | 580 | +50 | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
-| Weibo | `weibo` | live | 40 | 30 | 65 | 55 | 85 | +50 | [weibo-api](https://socialbatchapi.com/weibo-api) |
-| Zhihu | `zhihu` | live | 60 | 50 | 110 | 50 | 60 | +50 | [zhihu-api](https://socialbatchapi.com/zhihu-api) |
+| 平台 | Platform | API ID | Guide |
+|---|---|---|---|
+| TikTok | TikTok | `tiktok` | [tiktok-api](https://socialbatchapi.com/tiktok-api) |
+| Instagram | Instagram | `instagram` | [instagram-api](https://socialbatchapi.com/instagram-api) |
+| YouTube | YouTube | `youtube` | [youtube-api](https://socialbatchapi.com/youtube-api) |
+| Threads | Threads | `threads` | [threads-api](https://socialbatchapi.com/threads-api) |
+| Facebook | Facebook | `facebook` | [facebook-api](https://socialbatchapi.com/facebook-api) |
+| X | X (Twitter) | `x` | [x-twitter-api](https://socialbatchapi.com/x-twitter-api) |
+| Reddit | Reddit | `reddit` | [reddit-api](https://socialbatchapi.com/reddit-api) |
+| LinkedIn | LinkedIn | `linkedin` | [linkedin-api](https://socialbatchapi.com/linkedin-api) |
+| 小红书 | Xiaohongshu | `xiaohongshu` | [rednote-xiaohongshu-api](https://socialbatchapi.com/rednote-xiaohongshu-api) |
+| B站 | Bilibili | `bilibili` | [bilibili-api](https://socialbatchapi.com/bilibili-api) |
+| 抖音 | Douyin | `douyin` | [douyin-api](https://socialbatchapi.com/douyin-api) |
+| 快手 | Kuaishou | `kuaishou` | [kuaishou-api](https://socialbatchapi.com/kuaishou-api) |
+| 微信视频号 | WeChat Channels | `wechat_channels` | [wechat-channels-api](https://socialbatchapi.com/wechat-channels-api) |
+| 微信公众号 | WeChat Official Account | `wechat_mp` | [wechat-mp-api](https://socialbatchapi.com/wechat-mp-api) |
+| 微博 | Weibo | `weibo` | [weibo-api](https://socialbatchapi.com/weibo-api) |
+| 知乎 | Zhihu | `zhihu` | [zhihu-api](https://socialbatchapi.com/zhihu-api) |
 
 ## Accepted URL and handle formats
 
@@ -96,7 +77,7 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 
 ### Xiaohongshu (`xiaohongshu`)
 
-[Export comments from five notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). With one page per note the sample costs 5 × 500 = 2,500 credits, half of what an eligible new account gets for free. Notes without comments and failed items cost zero.
+[Export comments from Xiaohongshu notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). Notes without comments and failed items cost zero.
 
 - `https://www.xiaohongshu.com/explore/<note_id>`
 - `https://xhslink.com/...` (short share links resolved automatically)
@@ -105,7 +86,7 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 
 ### Bilibili (`bilibili`)
 
-- `https://www.bilibili.com/video/BV...` (supports `?p=N` episode selector)
+- `https://www.bilibili.com/video/BV...` (first part only)
 - `https://b23.tv/...` (short redirect links resolved automatically)
 - `https://space.bilibili.com/<mid>` or `bilibili:<mid>`
 
@@ -129,7 +110,7 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 
 ### WeChat Official Account (`wechat_mp`)
 
-For a free estimate, send the following JSON to `POST /v1/quote` after replacing the account ID. All three products together cost 850 credits per delivered article. A 20-article order reserves 17,000 credits. The per-article price is the same for a single link and for any supported account order size.
+For a free estimate, send the following JSON to `POST /v1/quote` after replacing the account ID. You pay per article for the products you choose, and only for what is delivered.
 
 ```json
 {"action":"profile","target":"wechat_mp:gh_example","limit":20,"products":["content","metrics","comments"]}

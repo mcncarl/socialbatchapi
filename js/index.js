@@ -5,7 +5,7 @@
 // Docs: https://socialbatchapi.com/docs   No dependencies; needs Node.js 18+ (global fetch) or a browser-like runtime.
 
 export const DEFAULT_BASE_URL = "https://socialbatchapi.com";
-export const VERSION = "0.2.1";
+export const VERSION = "0.2.2";
 export const PLATFORMS = Object.freeze([
   "tiktok",
   "instagram",
@@ -63,7 +63,7 @@ export class SocialBatchAPI {
 
   /**
    * Public creator profiles, optionally with recent posts (1–100 targets).
-   * Target: profile URL or "platform:handle". Profile + posts is billed per delivered page of 20 items.
+   * Target: profile URL or "platform:handle". Profile + posts is billed per delivered page. Page size differs by platform, see pricing().
    */
   profiles(targets, { includePosts = true, limit, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     const body = { targets, include_posts: includePosts, format, ...extra };
@@ -71,7 +71,7 @@ export class SocialBatchAPI {
     return this._action("/v1/profiles", body, fields, wait, idempotencyKey);
   }
 
-  /** Public comments on posts (1–200 URLs), billed per delivered page of 20 items. */
+  /** Public comments on posts (1–200 URLs), billed per delivered page (size differs by platform). */
   comments(urls, { limit, sort, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     const body = { urls, format, ...extra };
     if (limit !== undefined) body.limit = limit;
@@ -79,7 +79,7 @@ export class SocialBatchAPI {
     return this._action("/v1/comments", body, fields, wait, idempotencyKey);
   }
 
-  /** Keyword search across active platforms in PLATFORMS (1–50 queries), billed per delivered page of 20 items. */
+  /** Keyword search across active platforms in PLATFORMS (1–50 queries), billed per delivered page (size differs by platform). */
   search(queries, { limit, sort, format = "json", fields, wait, idempotencyKey, ...extra } = {}) {
     const body = { queries, format, ...extra };
     if (limit !== undefined) body.limit = limit;

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "socialbatchapi"
-version = "0.2.1"
-description = "Python client for SocialBatchAPI: batch public posts, profiles, comments, search and transcripts across 16 social platforms."
+version = "0.2.2"
+description = "批量读取抖音、小红书、B站、微博、快手、知乎、视频号、公众号，以及 TikTok、Instagram、YouTube、X、Threads、Facebook、Reddit、LinkedIn 的公开数据：作品、评论、账号、关键词搜索和视频文字稿。先免费估价，失败的不收费。Python client for SocialBatchAPI: public data from 16 social platforms worldwide."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -29,6 +29,20 @@ keywords = [
     "zhihu api",
     "mcp",
     "ai agents",
+    "抖音",
+    "小红书",
+    "B站",
+    "微博",
+    "快手",
+    "知乎",
+    "视频号",
+    "公众号",
+    "评论导出",
+    "视频转文字",
+    "竞品分析",
+    "达人筛选",
+    "舆情监测",
+    "社交媒体数据",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -42,6 +56,7 @@ dependencies = []
 Homepage = "https://socialbatchapi.com"
 Console = "https://socialbatchapi.com/console"
 Documentation = "https://socialbatchapi.com/docs"
+"Chinese website" = "https://socialbatchapi.com/zh"
 Pricing = "https://socialbatchapi.com/pricing"
 Source = "https://github.com/mcncarl/socialbatchapi"
 "MCP server" = "https://socialbatchapi.com/mcp"

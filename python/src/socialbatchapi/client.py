@@ -22,7 +22,7 @@ import urllib.request
 from typing import Any, Dict, Iterator, Literal, Mapping, Optional, Sequence, Tuple, Union
 
 DEFAULT_BASE_URL = "https://socialbatchapi.com"
-_USER_AGENT = "socialbatchapi-python/0.2.1"
+_USER_AGENT = "socialbatchapi-python/0.2.2"
 _TEXT_FORMATS = ("markdown", "jsonl", "csv")
 _DONE = ("completed", "failed", "cancelled")
 
@@ -152,7 +152,8 @@ class SocialBatchAPI:
 
         A target is a profile URL or `platform:handle` (e.g. `"tiktok:@creator"`, `"x:@handle"`).
         With include_posts=False each profile is billed once. With include_posts=True,
-        billing is per page of 20 posts, with at least one page per successful result.
+        billing is per delivered page. Page size differs by platform, see pricing(). A profile
+        without posts costs at most the profile-only price.
         JSON responses report `batch["charged_credits"]` and per-item `charged_credits`.
         """
         body = {"targets": list(targets), "include_posts": include_posts, "format": format, **extra}
@@ -172,7 +173,7 @@ class SocialBatchAPI:
         idempotency_key: Optional[str] = None,
         **extra: Any,
     ) -> Any:
-        """Fetch public comments on posts (1–200 post URLs), billed per delivered page of 20.
+        """Fetch public comments on posts (1–200 post URLs), billed per delivered page (size differs by platform).
 
         `sort`: `"popular"` across platforms, or `"latest"` where supported.
         JSON responses report `batch["charged_credits"]` and per-item `charged_credits`.
@@ -196,7 +197,7 @@ class SocialBatchAPI:
         idempotency_key: Optional[str] = None,
         **extra: Any,
     ) -> Any:
-        """Run keyword search on public posts (1–50 queries), billed per delivered page of 20.
+        """Run keyword search on public posts (1–50 queries), billed per delivered page (size differs by platform).
 
         `queries`: `[{"platform": "youtube", "query": "mcp server"}, ...]` across any active
         platform in `PLATFORMS` (`xiaohongshu` accepts input alias `rednote`; check `pricing()`

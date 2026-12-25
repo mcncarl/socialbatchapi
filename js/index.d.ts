@@ -28,7 +28,7 @@ export declare class SocialBatchAPIError extends Error {
 }
 
 export type Action = "post" | "profile" | "comments" | "search";
-export type Format = "json" | "markdown" | "jsonl" | "csv";
+export type Format = "json" | "markdown" | "markdown_full" | "jsonl" | "csv" | "csv_items";
 
 export interface SearchQuery {
   platform: Platform | (string & {});
