@@ -27,7 +27,7 @@ export declare class SocialBatchAPIError extends Error {
   body: unknown;
 }
 
-export type Action = "post" | "profile" | "comments" | "search";
+export type Action = "post" | "profile" | "comments" | "search" | "xingtu" | "pugongying";
 export type Format = "json" | "markdown" | "markdown_full" | "jsonl" | "csv" | "csv_items";
 
 export interface SearchQuery {

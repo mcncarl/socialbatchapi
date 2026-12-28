@@ -4,12 +4,12 @@
 
 ## 中文说明
 
-SocialBatchAPI 提供全球 16 个社交媒体平台的公开数据。接进 Claude、ChatGPT、Codex、WorkBuddy 这类 AI 助手，或者接进你自己的程序，就能批量读取作品、评论、账号、搜索结果和视频文字稿。不用登录你自己的社媒账号，先免费估价再取，失败的不收费。
+SocialBatchAPI 提供全球 16 个社交媒体平台的公开数据。接进 Claude、ChatGPT、Codex、WorkBuddy 这类 AI 助手，或者接进你自己的程序，就能批量读取作品、评论、账号、搜索结果和视频文字稿，抖音和小红书还能查达人报价和粉丝画像。不用登录你自己的社媒账号，先免费估价再取，失败的不收费。
 
 - **国内平台**：抖音、小红书、B站、微博、快手、知乎、微信视频号、微信公众号
 - **海外平台**：TikTok、Instagram、YouTube、X、Threads、Facebook、Reddit、LinkedIn
 
-不想装东西，打开[控制台](https://socialbatchapi.com/zh/console/playground)贴链接或搜关键词就能用，先看报价，点运行才扣积分。官网是 [socialbatchapi.com](https://socialbatchapi.com/zh)。
+不想装东西，打开[控制台](https://socialbatchapi.com/zh/console/playground)贴链接或搜关键词就能用，先看报价，确认运行后才扣积分。官网是 [socialbatchapi.com](https://socialbatchapi.com/zh)。
 
 ### 可以拿它办这些事
 
@@ -18,6 +18,7 @@ SocialBatchAPI 提供全球 16 个社交媒体平台的公开数据。接进 Cla
 | 每周找同行最近的爆款，排一周选题 | 在抖音、小红书和 B站搜「露营」，找近一周点赞最高的作品，列出标题、链接和点赞数 |
 | 看大家在抱怨什么、问什么 | 把这条作品的评论导成表格，挑出最常问的 10 个问题 |
 | 批量看达人最近作品的互动 | 看看这 30 个账号最近发了什么，把每条作品的点赞和评论取回来，算出平均，排个序 |
+| 投放前比较达人报价 | 查这 10 个抖音达人在星图上的报价和粉丝画像，列成一张表 |
 | 投放以后每天回收数据，做结案表 | 把这 40 条链接今天的点赞和评论取回来，跟昨天的表比一比 |
 | 把视频批量转成文字，攒脚本库或知识库 | 把这几条视频转成文字，拆出开头、中间和结尾各讲了什么 |
 | 从小红书、X、Reddit 找大家反复抱怨的需求 | 从小红书、X 和 Reddit 找大家对「记账 App」反复抱怨的地方 |
@@ -28,16 +29,22 @@ SocialBatchAPI 提供全球 16 个社交媒体平台的公开数据。接进 Cla
 
 - 1 美元换 10,000 积分，10 美元起充。没有月费，积分不过期。除法律另有要求外，充值后不退款。
 - 单价取决于平台和要办的事，看[价格页](https://socialbatchapi.com/zh/pricing)。提交前先估价，估价免费。
-- 举个例子，按 2026 年 12 月 25 日的价：一条作品详情 25 到 540 积分，看平台。30 个账号各看最近 20 条作品，抖音 3,000 积分（0.3 美元），小红书 21,750 积分（约 2.2 美元）。
+- 举个例子，按 2026 年 12 月 28 日的价：一条作品详情 25 到 540 积分，看平台。30 个账号各看最近 20 条作品，抖音 3,000 积分（0.3 美元），小红书 21,750 积分（约 2.2 美元）。
 - 失败的不收费，没有评论的作品也不收费。
 - 搜索没有结果，也按一页收费，X 和快手除外。一页多少条，各平台不同。
-- 要文字稿的话，有现成字幕的，在作品价之外另加一笔固定费用，看平台。没有字幕的由我们转写，每分钟 50 积分，不足一分钟按一分钟算，小红书视频每条还要加一次取视频的费用。转写按实际时长收费，最后扣的可能比估价高，可以给每条视频设花费上限。没充值过的账户，每条视频最多转写 15 分钟。
-- 新账户用 Google、GitHub、Gmail、QQ 邮箱或 Outlook 注册，符合条件的送 5,000 积分，不用绑卡，每人一次。
+- 要文字稿的话，在作品价之外另收费，看平台：
+  - YouTube：只读视频已有的字幕，每条加一笔固定费用。没有字幕的取不到，那条不收费。
+  - TikTok、Instagram、Facebook、X、Reddit、B站、抖音：有字幕或现成文字稿的，每条加一笔固定费用。都没有的，由我们转写。
+  - Threads、领英、小红书、快手、视频号、微博、知乎：一律由我们转写。
+  - 公众号：取作品就带文章正文，不另收费。
+  - 由我们转写的，每分钟 50 积分，不足一分钟按一分钟算，小红书视频每条还要加一次取视频的费用。按实际时长收费，最后扣的可能比估价高，可以给每条视频设花费上限。
+  - 没充值过的账户，要我们转写的视频不能超过 15 分钟，没有字幕的 B站视频也转写不了。这两种都不收费。
+- 新账户用 Google、GitHub、Gmail 或 QQ 邮箱注册，符合条件的送 5,000 积分，不用绑卡，每人一次。其他邮箱照常注册，不送积分。
 
 ### 接进 AI 助手
 
 1. 到[控制台](https://socialbatchapi.com/zh/console)注册。
-2. 在 AI 助手里添加这个地址：`https://socialbatchapi.com/mcp`。ChatGPT、Claude、Gemini 的网页版按提示登录授权，不用密钥。Claude Code、Codex、WorkBuddy、Cursor 要填密钥，在控制台的「API 密钥」里建。
+2. 在 AI 助手里添加这个地址：`https://socialbatchapi.com/mcp`。ChatGPT、Claude、Gemini 的网页版和 DeepSeek Harness，按提示登录授权，不用密钥。Claude Code、Codex、WorkBuddy、Cursor 要填密钥，在控制台的「API 密钥」里建。
 3. 直接说要办的事，让它先报价，你同意了再取。
 
 Claude Code（2.1.119 以上）。第一行运行后，粘贴密钥再按回车，屏幕上不会显示：
@@ -54,7 +61,7 @@ read -rs SOCIALBATCH_API_KEY && export SOCIALBATCH_API_KEY
 codex mcp add socialbatch --url https://socialbatchapi.com/mcp --bearer-token-env-var SOCIALBATCH_API_KEY
 ```
 
-其他每一款的步骤，看[接入教程](https://socialbatchapi.com/zh/integrations)。豆包、元宝、千问和 DeepSeek 不能直接连，先在控制台把结果下载成表格，再贴进对话。
+其他每一款的步骤，看[接入教程](https://socialbatchapi.com/zh/integrations)。豆包用电脑版，千问用千问办公，DeepSeek 用 DeepSeek Harness，都能直接连。腾讯元宝和这几款的网页版还不能，先在控制台把结果下载成表格，再贴进对话。
 
 想让 AI 助手直接做调研、出报告，可以另外装 [Yichen Research Skill](https://socialbatchapi.com/zh/docs/skill)。
 
@@ -122,7 +129,10 @@ curl -X POST https://socialbatchapi.com/v1/quote \
 能，定时由你的脚本或 AI 助手来跑。每跑一次都重新取数，也重新收费，跑之前可以先免费估价。
 
 **哪些事做不到？**
-不能代发内容，不能下载视频和图片文件，也读不了私密账号和私信。没有达人报价、粉丝画像，也没有完播率这类只有账号主人才看得到的数据。
+不能代发内容，不能下载视频和图片文件，也读不了私密账号、私信和账号主人自己的后台。
+
+**能查达人报价和粉丝画像吗？**
+抖音和小红书可以，数据来自[星图](https://socialbatchapi.com/zh/docs/xingtu)和[蒲公英](https://socialbatchapi.com/zh/docs/pugongying)，按数据集单价收费。确认没有数据的查询也收费，先估价再取。
 
 ### 仓库里有什么
 
@@ -140,7 +150,7 @@ curl -X POST https://socialbatchapi.com/v1/quote \
 
 ## English
 
-SocialBatchAPI ([socialbatchapi.com](https://socialbatchapi.com)) gives AI assistants and your own code public data from 16 social platforms worldwide: posts, comments, creator profiles, keyword search results and video transcripts. It is read-only and works through MCP, a REST API, Python and JavaScript.
+SocialBatchAPI ([socialbatchapi.com](https://socialbatchapi.com)) gives AI assistants and your own code public data from 16 social platforms worldwide: posts, comments, creator profiles, keyword search results, video transcripts, and creator rates from Douyin Xingtu and Xiaohongshu Pugongying. It is read-only and works through MCP, a REST API, Python and JavaScript.
 
 This repository holds the official open-source clients: a Python client, a JavaScript client with a stdio MCP bridge, copy-paste MCP configs for common agents, and an agent skill.
 
@@ -149,12 +159,18 @@ This repository holds the official open-source clients: a Python client, a JavaS
 ### Facts at a glance
 
 - **Platforms (16):** TikTok (`tiktok`), Instagram (`instagram`), YouTube (`youtube`), Threads (`threads`), Facebook (`facebook`), X (`x`), Reddit (`reddit`), LinkedIn (`linkedin`), Douyin (`douyin`), Xiaohongshu (`xiaohongshu`), Bilibili (`bilibili`), Weibo (`weibo`), WeChat Channels (`wechat_channels`), WeChat Official Accounts (`wechat_mp`), Kuaishou (`kuaishou`), Zhihu (`zhihu`). Accepted links: [docs/platforms.md](docs/platforms.md).
-- **Batches:** up to 1,000 post links per request. Failed items cost `0 credits` and never stop the rest of the batch. Above 20 items a request returns a batch ID first and you collect the results when it finishes.
+- **Batches:** up to 1,000 post links per request after a top-up. Accounts that have never topped up can send 20 items per request and 100 in any 60 minutes. Failed items cost `0 credits` and never stop the rest of the batch. Above 20 items a request returns a batch ID first and you collect the results when it finishes.
 - **Prices:** $1 buys 10,000 credits. No monthly fee, and prepaid credits never expire. Prices differ by platform and task, so check [live prices](https://socialbatchapi.com/pricing) and get a free estimate with `POST /v1/quote` first.
-- **Empty results:** posts without comments cost nothing. A keyword search that finds nothing costs one page, except on X and Kuaishou.
-- **Transcripts:** captions or a ready-made transcript add a flat fee that differs by platform. Otherwise we transcribe the audio at 50 credits per started minute, plus a one-time media fee for each Xiaohongshu video. This is billed by actual length, so the final charge can exceed the quote.
-- **Free credits:** eligible new accounts receive `5,000 credits` (`$0.50`), no card required. The [sign-up page](https://socialbatchapi.com/console) shows which sign-in options qualify. Top-ups are non-refundable except where required by law.
-- **MCP server:** `https://socialbatchapi.com/mcp` (Streamable HTTP) with 9 tools: `plan_task`, `run_plan`, `batch_quote`, `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_status`, `account_balance`. Clients can connect and list tools without a key. Calling a tool requires an API key or OAuth sign-in.
+- **Empty results:** posts without comments cost nothing. A keyword search that finds nothing costs one page, except on X and Kuaishou. Creator data is priced per dataset, and an answer that confirms there is no data is charged like any other.
+- **Transcripts:** they cost extra, depending on the platform.
+  - YouTube: we read the captions a video already has, for a flat fee. A video without captions has no transcript and costs nothing.
+  - TikTok, Instagram, Facebook, X, Reddit, Bilibili and Douyin: captions or a ready-made transcript add a flat fee. Without them we transcribe the audio.
+  - Threads, LinkedIn, Xiaohongshu, Kuaishou, WeChat Channels, Weibo and Zhihu: we always transcribe the audio.
+  - WeChat Official Accounts: the article text comes with the post at no extra charge.
+  - Transcribing costs 50 credits per started minute, plus a one-time media fee for each Xiaohongshu video. It is billed by actual length, so the final charge can exceed the quote.
+  - Before your first top-up we transcribe audio up to 15 minutes long, and we cannot transcribe Bilibili videos without captions. Neither is charged.
+- **Free credits:** eligible new accounts that sign up with Google, GitHub, Gmail or QQ Mail get `5,000 credits` (`$0.50`), once per person, no card required. Other email addresses can sign up too, without the free credits. Top-ups are non-refundable except where required by law.
+- **MCP server:** `https://socialbatchapi.com/mcp` (Streamable HTTP) with 12 tools: `plan_task`, `run_plan`, `batch_quote`, `batch_posts`, `batch_profiles`, `batch_comments`, `batch_search`, `batch_xingtu`, `batch_pugongying`, `creator_datasets`, `batch_status`, `account_balance`. Clients can connect and list tools without a key. Calling a tool requires an API key or OAuth sign-in.
 - **What it does not do:** it does not post, schedule, or publish, and does not read private accounts or DMs.
 
 ### Quick start
@@ -174,7 +190,7 @@ This repository holds the official open-source clients: a Python client, a JavaS
 claude mcp add --transport http --scope user socialbatch https://socialbatchapi.com/mcp --header 'Authorization: Bearer ${SOCIALBATCH_API_KEY}'
 ```
 
-Then ask in plain words, for example: *"Get the comments on this video as a table and list the ten most common questions."* ChatGPT, Claude and Gemini on the web sign in with OAuth and need no key. Every client has a [step-by-step guide](https://socialbatchapi.com/integrations).
+Then ask in plain words, for example: *"Get the comments on this video as a table and list the ten most common questions."* ChatGPT, Claude and Gemini on the web and DeepSeek Harness sign in with OAuth and need no key. Every client has a [step-by-step guide](https://socialbatchapi.com/integrations).
 
 **Python** ([PyPI](https://pypi.org/project/socialbatchapi/), Python 3.9+, standard library only):
 

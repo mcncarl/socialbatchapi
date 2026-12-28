@@ -4,14 +4,14 @@
 
 ## 中文
 
-- ChatGPT、Claude、Gemini 的网页版：添加这个地址，按提示登录授权，不用密钥。
+- ChatGPT、Claude、Gemini 的网页版，还有 DeepSeek Harness：添加这个地址，按提示登录授权，不用密钥。
 - Claude Code、Codex、WorkBuddy、Cursor 这些：要填密钥，在[控制台](https://socialbatchapi.com/zh/console)的「API 密钥」里建。
 - 每一款的图文步骤都在[接入教程](https://socialbatchapi.com/zh/integrations)，客户端改版后以那里为准。
 - 没填密钥也能连上、能看到工具，但一用就会提示要授权。
 
 ## English
 
-- ChatGPT, Claude and Gemini on the web: add the endpoint and sign in when asked. No key needed.
+- ChatGPT, Claude and Gemini on the web, and DeepSeek Harness: add the endpoint and sign in when asked. No key needed.
 - Claude Code, Codex, WorkBuddy, Cursor and similar apps: use an API key from the [console](https://socialbatchapi.com/console).
 - Step-by-step guides for every client: https://socialbatchapi.com/integrations. Client apps change often, so the guides are the reference.
 - A client can connect and list the tools without a key. Calling a tool requires a key or OAuth sign-in.
@@ -59,5 +59,8 @@ Node 18+：
 | `batch_profiles` | 取账号和最近作品 | Profiles with recent posts |
 | `batch_comments` | 取评论 | Comments |
 | `batch_search` | 搜关键词 | Keyword search |
+| `creator_datasets` | 列出星图和蒲公英有哪些达人数据和单价，免费 | Lists the Xingtu and Pugongying creator data with prices, free |
+| `batch_xingtu` | 取抖音达人的星图报价、画像和商单作品 | Douyin creators' rates, audience and sponsored videos from Xingtu |
+| `batch_pugongying` | 取小红书博主的蒲公英报价、画像和笔记表现 | Xiaohongshu creators' rates, audience and note figures from Pugongying |
 | `batch_status` | 查进度，取结果 | Progress and results |
 | `account_balance` | 查余额，免费 | Balance, free |

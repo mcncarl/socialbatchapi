@@ -5,7 +5,7 @@
 // Docs: https://socialbatchapi.com/docs   No dependencies; needs Node.js 18+ (global fetch) or a browser-like runtime.
 
 export const DEFAULT_BASE_URL = "https://socialbatchapi.com";
-export const VERSION = "0.2.2";
+export const VERSION = "0.2.3";
 export const PLATFORMS = Object.freeze([
   "tiktok",
   "instagram",
@@ -44,6 +44,8 @@ export class SocialBatchAPI {
   /**
    * @param {{apiKey?: string, baseUrl?: string, timeoutMs?: number, fetch?: typeof fetch}} [opts]
    * apiKey defaults to process.env.SOCIALBATCH_API_KEY. Only quote() and pricing() work without a key.
+   * Accounts that have never topped up can send up to 20 items per request and 100 in any 60 minutes.
+   * The larger limits below apply after a top-up.
    */
   constructor(opts = {}) {
     const env = typeof process !== "undefined" && process.env ? process.env : {};
@@ -87,7 +89,10 @@ export class SocialBatchAPI {
     return this._action("/v1/search", body, fields, wait, idempotencyKey);
   }
 
-  /** Queue a batch without waiting. action: post | profile | comments | search. */
+  /**
+   * Queue a batch without waiting. action: post | profile | comments | search | xingtu | pugongying.
+   * For xingtu (Douyin creators) and pugongying (Xiaohongshu creators) also pass dataset, and params if needed.
+   */
   createBatch(action, { urls, targets, queries, webhookUrl, idempotencyKey, ...extra } = {}) {
     const body = { action, ...extra };
     if (urls) body.urls = urls;

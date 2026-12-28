@@ -42,6 +42,7 @@ Prices change, so they are not listed here. See [live prices](https://socialbatc
 - `https://www.youtube.com/watch?v=<video_id>`
 - `https://youtu.be/<video_id>` and `https://www.youtube.com/shorts/<video_id>`
 - `https://www.youtube.com/@handle` or `youtube:@handle`
+- `https://www.youtube.com/channel/UC…` or `youtube:UC…`
 
 ### Threads (`threads`)
 
@@ -51,10 +52,11 @@ Prices change, so they are not listed here. See [live prices](https://socialbatc
 
 ### Facebook (`facebook`)
 
-For Facebook video search, use an explicit hashtag such as `#footballreels`. Free-text search is currently limited. A matching page may contain fewer than 20 videos.
+In video search, a plain keyword returns up to 7 videos with no further pages. Search a hashtag such as `#food` to get more. Account search takes plain keywords and returns public Pages only.
 
 - `https://www.facebook.com/reel/<reel_id>`
 - `https://www.facebook.com/watch/?v=<video_id>`
+- `https://www.facebook.com/<page_slug>/posts/<post_id>`
 - `https://www.facebook.com/<page_slug>` or `facebook:<page_slug>`
 
 ### X (Twitter) (`x`)
@@ -77,7 +79,7 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 
 ### Xiaohongshu (`xiaohongshu`)
 
-[Export comments from Xiaohongshu notes to CSV](https://socialbatchapi.com/answers/export-xiaohongshu-note-comments-to-excel). Notes without comments and failed items cost zero.
+[Fetch comments from Xiaohongshu notes](https://socialbatchapi.com/docs/xiaohongshu/comments). Notes without comments and failed items cost zero.
 
 - `https://www.xiaohongshu.com/explore/<note_id>`
 - `https://xhslink.com/...` (short share links resolved automatically)
@@ -86,7 +88,7 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 
 ### Bilibili (`bilibili`)
 
-- `https://www.bilibili.com/video/BV...` (first part only)
+- `https://www.bilibili.com/video/BV...` (post details cover the first part only, comments cover the whole video)
 - `https://b23.tv/...` (short redirect links resolved automatically)
 - `https://space.bilibili.com/<mid>` or `bilibili:<mid>`
 
@@ -99,13 +101,14 @@ For Facebook video search, use an explicit hashtag such as `#footballreels`. Fre
 ### Kuaishou (`kuaishou`)
 
 - `https://www.kuaishou.com/short-video/<photo_id>`
-- `https://v.kuaishou.com/...` (short share links resolved automatically)
-- `https://www.kuaishou.com/profile/<user_id>` or `kuaishou:<user_id>`
+- `https://v.kuaishou.com/...` (video or creator profile share links)
+- `https://www.kuaishou.com/profile/<eid>` or `kuaishou:<eid>` (the ID in the profile link, starting with `3x`)
 
 ### WeChat Channels (`wechat_channels`)
 
 - `https://weixin.qq.com/sph/<code>` (WeChat Channels share link)
-- `wechat_channels:<finder_username>` (creator profile + recent videos)
+- `https://channels.weixin.qq.com/web/pages/feed?objectId=<id>` (or the `?eid=…` link from search results)
+- `wechat_channels:v2_…@finder` (creator profile + recent videos)
 - `POST /v1/search` with `platform="wechat_channels"` and keyword query
 
 ### WeChat Official Account (`wechat_mp`)
@@ -116,11 +119,12 @@ For a free estimate, send the following JSON to `POST /v1/quote` after replacing
 {"action":"profile","target":"wechat_mp:gh_example","limit":20,"products":["content","metrics","comments"]}
 ```
 
-After approval, use `POST /v1/profiles` with the same fields except `action`. For a single link use `POST /v1/posts` with `url` and `products`. Check `result.articles` for each delivery and charge. For an account, pass `result.next_cursor` as `cursor` within 24 hours using the same target, products and limit. Each continuation is a new order. Only `history_status=end` confirms the accessible feed has ended. Without products, directory-only requests retain their page price.
+After approval, use `POST /v1/profiles` with the same fields except `action`. For a single link use `POST /v1/posts` with `url` and `products`. Check `result.articles` for each delivery and charge. For an account, pass `result.next_cursor` as `cursor` within 24 hours using the same target, products and limit. Each continuation is a new order. Only `history_status=end` confirms the accessible feed has ended. If you only need the article list, leave out `products` and set `history_only=true`. That is billed per page of up to 30 articles.
 
 Check current action availability in the [status feed](https://socialbatchapi.com/v1/status).
 
 - `https://mp.weixin.qq.com/s/<article_token>`
+- `https://mp.weixin.qq.com/s?__biz=<biz>&mid=<mid>&idx=<n>&sn=<sn>`
 - `https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=<biz_id>`
 - `wechat_mp:gh_<account_id>` or `wechat_mp:<account_alias>`
 
@@ -144,7 +148,11 @@ Check current action availability in the [status feed](https://socialbatchapi.co
 | Profiles | `POST /v1/profiles` | `batch_profiles` | 1–100 profile URLs or `platform:@handle` |
 | Comments | `POST /v1/comments` | `batch_comments` | 1–200 post URLs |
 | Keyword search | `POST /v1/search` | `batch_search` | 1–50 `{platform, query}` pairs |
+| Douyin Xingtu creator data | `POST /v1/xingtu` | `batch_xingtu` | 1–100 targets of one dataset |
+| Xiaohongshu Pugongying creator data | `POST /v1/pugongying` | `batch_pugongying` | 1–100 targets of one dataset |
 | Batch status and results | `GET /v1/batches/{id}` | `batch_status` | paginated (1–500 per page) |
 | Balance and price sheet | `GET /v1/account` | `account_balance` | free |
+
+Accounts that have never topped up can send up to 20 items per request with every endpoint, and 100 in any 60 minutes.
 
 Full API reference: https://socialbatchapi.com/docs (Markdown: https://socialbatchapi.com/docs.md).

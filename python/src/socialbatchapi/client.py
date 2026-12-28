@@ -22,7 +22,7 @@ import urllib.request
 from typing import Any, Dict, Iterator, Literal, Mapping, Optional, Sequence, Tuple, Union
 
 DEFAULT_BASE_URL = "https://socialbatchapi.com"
-_USER_AGENT = "socialbatchapi-python/0.2.2"
+_USER_AGENT = "socialbatchapi-python/0.2.3"
 _TEXT_FORMATS = ("markdown", "jsonl", "csv")
 _DONE = ("completed", "failed", "cancelled")
 
@@ -64,8 +64,8 @@ PLATFORMS: Tuple[Platform, ...] = (
     "zhihu",
 )
 
-Action = Literal["post", "profile", "comments", "search"]
-Format = Literal["json", "markdown", "jsonl", "csv"]
+Action = Literal["post", "profile", "comments", "search", "xingtu", "pugongying"]
+Format = Literal["json", "markdown", "markdown_full", "jsonl", "csv", "csv_items"]
 Query = Union[str, Mapping[str, Any]]
 
 
@@ -91,7 +91,8 @@ class SocialBatchAPI:
 
     Billing uses prepaid credits ($1 = 10,000 credits, 1 credit = $0.0001). Batch responses
     include `batch["charged_credits"]` and per-item `charged_credits` (0 credits for failed
-    items in an accepted batch).
+    items in an accepted batch). Accounts that have never topped up can send up to 20 items per
+    request and 100 in any 60 minutes. The larger limits below apply after a top-up.
 
     api_key:  an `sb_live_...` key. Defaults to the SOCIALBATCH_API_KEY environment variable.
               Only quote() and pricing() work without a key.
@@ -175,7 +176,7 @@ class SocialBatchAPI:
     ) -> Any:
         """Fetch public comments on posts (1–200 post URLs), billed per delivered page (size differs by platform).
 
-        `sort`: `"popular"` across platforms, or `"latest"` where supported.
+        `sort`: `"popular"` across platforms, `"latest"` where supported, or `"most_liked"` on Xiaohongshu.
         JSON responses report `batch["charged_credits"]` and per-item `charged_credits`.
         """
         body = {"urls": list(urls), "format": format, **extra}
@@ -222,7 +223,9 @@ class SocialBatchAPI:
         idempotency_key: Optional[str] = None,
         **extra: Any,
     ) -> Dict[str, Any]:
-        """Queue an asynchronous batch without waiting (`action`: post, profile, comments, or search).
+        """Queue an asynchronous batch without waiting (`action`: post, profile, comments, search, xingtu or pugongying).
+
+        For xingtu (Douyin creators) and pugongying (Xiaohongshu creators) also pass `dataset`, and `params` if needed.
 
         Poll with `wait_for_batch()` / `get_batch()`, or pass `webhook_url` to receive
         `batch.completed` when finished.

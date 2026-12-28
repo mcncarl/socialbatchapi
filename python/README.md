@@ -2,7 +2,7 @@
 
 中文说明在前面。The English version follows below.
 
-SocialBatchAPI 提供全球 16 个社交媒体平台的公开数据。装上这个包，就能批量读取作品、评论、账号、搜索结果和视频文字稿。不用登录你自己的社媒账号，先免费估价再取，失败的不收费。
+SocialBatchAPI 提供全球 16 个社交媒体平台的公开数据。装上这个包，就能批量读取作品、评论、账号、搜索结果和视频文字稿，抖音和小红书还能查达人报价和粉丝画像。不用登录你自己的社媒账号，先免费估价再取，失败的不收费。
 
 - **国内平台**：抖音、小红书、B站、微博、快手、知乎、微信视频号、微信公众号
 - **海外平台**：TikTok、Instagram、YouTube、X、Threads、Facebook、Reddit、LinkedIn
@@ -14,13 +14,14 @@ SocialBatchAPI 提供全球 16 个社交媒体平台的公开数据。装上这�
 | 每周找同行最近的爆款，排一周选题 | 搜关键词（`search`），或者看一批账号最近发了什么（`profile`） |
 | 把一批作品的评论导成表格，看大家在抱怨什么、问什么 | 取评论（`comments`），导出成一行一条评论的表格 |
 | 批量看达人最近作品的互动 | 取账号和最近作品（`profile`）。小红书、快手这类平台的作品列表里数字不全，再拿作品链接取一次（`post`） |
+| 投放前查达人报价和粉丝画像 | 抖音取星图（`xingtu`），小红书取蒲公英（`pugongying`），写法见下面的常见问题 |
 | 投放以后每天回收点赞、评论这些数，做结案表 | 取作品（`post`） |
 | 把视频批量转成文字，攒脚本库或知识库 | 取作品（`post`），带上文字稿 |
 | 把几十个公众号最近的文章汇总成一页 | 先取文章清单，再取正文，见[公众号文档](https://socialbatchapi.com/zh/docs/wechat-mp/profiles) |
 | 每天看谁提到了你的品牌 | 让脚本或 AI 助手定时搜品牌名（`search`） |
 | 从小红书、X、Reddit 找大家反复抱怨的需求 | 搜关键词（`search`），可以跨平台 |
 
-一次最多提交 1,000 条作品链接、100 个账号、200 条要取评论的作品，或者 50 组关键词。
+一次最多提交 1,000 条作品链接、100 个账号、200 条要取评论的作品，或者 50 组关键词。没充值过的账户，每次最多 20 条，60 分钟内最多 100 条。
 
 ## 安装
 
@@ -58,7 +59,7 @@ for item in sb.iter_batch_items(batch_id):
 
 换成别的事，写法一样：取账号用 `"profile"`，账号放进 `targets`；取作品用 `"post"`，取评论用 `"comments"`，链接都放进 `urls`。
 
-不超过 20 条时，也可以直接用 `sb.search()`、`sb.profiles()`、`sb.posts()`、`sb.comments()`，一次等到结果。超过 20 条，这几个方法只返回批次号，任务照常在跑，也照常扣积分，别重发，用上面的写法去取。没充值过的账户，同时最多排 200 条。
+不超过 20 条时，也可以直接用 `sb.search()`、`sb.profiles()`、`sb.posts()`、`sb.comments()`，一次等到结果。超过 20 条，这几个方法只返回批次号，任务照常在跑，也照常扣积分，别重发，用上面的写法去取。没充值过的账户一次超过 20 条会被拒绝，不扣积分。
 
 ## 把评论导成表格
 
@@ -80,7 +81,7 @@ with open("comments.csv", "w", encoding="utf-8-sig", newline="") as f:
 ## 把视频转成文字
 
 ```python
-videos = ["https://www.bilibili.com/video/BV1xx411c7mD"]  # 换成你的视频链接
+videos = ["https://www.douyin.com/video/7412345678901234567"]  # 换成你的视频链接
 
 batch_id = sb.create_batch(
     "post",
@@ -107,8 +108,14 @@ ChatGPT、Claude、Codex、WorkBuddy、Cursor 这类 AI 助手，接上 `https:/
 - 单价取决于平台和要办的事，看[价格页](https://socialbatchapi.com/zh/pricing)。提交前先估价，估价免费。
 - 失败的不收费，没有评论的作品也不收费。
 - 搜索没有结果，也按一页收费，X 和快手除外。一页多少条，各平台不同。
-- 要文字稿的话，有现成字幕的，在作品价之外另加一笔固定费用，看平台。没有字幕的由我们转写，每分钟 50 积分，不足一分钟按一分钟算，小红书视频每条还要加一次取视频的费用。转写按实际时长收费，最后扣的可能比估价高，想封顶就填上面例子里的 `transcript_budget_credits`。没充值过的账户，每条视频最多转写 15 分钟。
-- 新账户用 Google、GitHub、Gmail、QQ 邮箱或 Outlook 注册，符合条件的送 5,000 积分，不用绑卡，每人一次。
+- 要文字稿的话，在作品价之外另收费，看平台：
+  - YouTube：只读视频已有的字幕，每条加一笔固定费用。没有字幕的取不到，那条不收费。
+  - TikTok、Instagram、Facebook、X、Reddit、B站、抖音：有字幕或现成文字稿的，每条加一笔固定费用。都没有的，由我们转写。
+  - Threads、领英、小红书、快手、视频号、微博、知乎：一律由我们转写。
+  - 公众号：取作品就带文章正文，不另收费。
+  - 由我们转写的，每分钟 50 积分，不足一分钟按一分钟算，小红书视频每条还要加一次取视频的费用。按实际时长收费，最后扣的可能比估价高，想封顶就填上面例子里的 `transcript_budget_credits`。
+  - 没充值过的账户，要我们转写的视频不能超过 15 分钟，没有字幕的 B站视频也转写不了。这两种都不收费。
+- 新账户用 Google、GitHub、Gmail 或 QQ 邮箱注册，符合条件的送 5,000 积分，不用绑卡，每人一次。其他邮箱照常注册，不送积分。
 
 ## 常见问题
 
@@ -125,7 +132,12 @@ ChatGPT、Claude、Codex、WorkBuddy、Cursor 这类 AI 助手，接上 `https:/
 能，定时由你的脚本或 AI 助手来跑。每跑一次都重新取数，也重新收费，跑之前可以先免费估价。
 
 **哪些事做不到？**
-不能代发内容，不能下载视频和图片文件，也读不了私密账号和私信。没有达人报价、粉丝画像，也没有完播率这类只有账号主人才看得到的数据。
+不能代发内容，不能下载视频和图片文件，也读不了私密账号、私信和账号主人自己的后台。
+
+**能查达人报价和粉丝画像吗？**
+抖音和小红书可以，数据来自[星图](https://socialbatchapi.com/zh/docs/xingtu)和[蒲公英](https://socialbatchapi.com/zh/docs/pugongying)，按数据集单价收费。确认没有数据的查询也收费，先估价再取。
+
+抖音达人的报价写 `sb.create_batch("xingtu", dataset="rate_card", targets=["达人主页链接"])`。小红书换成 `"pugongying"` 和 `"creator_profile"`。画像和其他数据集的名字，在上面两页里。
 
 ## 出错怎么办
 
@@ -149,7 +161,8 @@ Python client for [SocialBatchAPI](https://socialbatchapi.com): public data from
 |---|---|
 | Find what worked for similar accounts this week | `search` by keyword, or `profile` for up to 100 accounts |
 | Export comments to a spreadsheet and read what people ask | `comments`, with `csv_items` for one row per comment |
-| Collect likes and comments for sponsored posts every day | `post`, up to 1,000 links per request |
+| Collect likes and comments for sponsored posts every day | `post`, up to 1,000 links per request after a top-up |
+| Compare what creators charge | `create_batch("xingtu", dataset="rate_card", targets=[...])` for Douyin, `create_batch("pugongying", dataset="creator_profile", targets=[...])` for Xiaohongshu |
 | Turn videos into text | `post` with `include_transcript=True` |
 
 ## Install
@@ -172,7 +185,7 @@ price_sheet = sb.pricing()
 estimate = sb.quote("post", urls=["https://www.youtube.com/watch?v=M7lc1UVf-VE"])
 print(estimate["estimated_total_credits"])
 
-# Posts and videos, 1–1,000 links, platforms can be mixed
+# Posts and videos: up to 1,000 links per request, 20 before your first top-up. Platforms can be mixed
 res = sb.posts(
     ["https://www.tiktok.com/@creator/video/742891034819201", "https://www.youtube.com/watch?v=M7lc1UVf-VE"],
     include_transcript=True,
@@ -201,7 +214,7 @@ acct = sb.account()
 print(acct["available_credits"])
 ```
 
-`posts()`, `profiles()`, `comments()` and `search()` wait for results when you send up to 20 items. Above 20 they return only a batch ID while the job runs and is billed. Do not send it again: use `create_batch()`, `wait_for_batch()` and `iter_batch_items()` as shown above. Accounts that have never topped up can queue 200 items at a time.
+`posts()`, `profiles()`, `comments()` and `search()` wait for results when you send up to 20 items. Above 20 they return only a batch ID while the job runs and is billed. Do not send it again: use `create_batch()`, `wait_for_batch()` and `iter_batch_items()` as shown above. Accounts that have never topped up can send up to 20 items per request and 100 in any 60 minutes. A larger request is refused at no charge.
 
 Every data method accepts `idempotency_key=` and passes any extra keyword arguments through to the API. To retry safely, send the key with the first request and repeat the same request within 24 hours.
 
@@ -209,9 +222,15 @@ Every data method accepts `idempotency_key=` and passes any extra keyword argume
 
 - $1 buys 10,000 credits. There is no monthly fee and prepaid credits never expire. Top-ups are non-refundable except where required by law.
 - Prices differ by platform and task. See [live prices](https://socialbatchapi.com/pricing), or call `pricing()`. Use `quote()` for a free estimate before you run a batch.
-- Failed items cost `0 credits`, and so do posts without comments. A keyword search that finds nothing costs one page, except on X and Kuaishou.
-- Captions or a ready-made transcript add a flat fee that differs by platform. Otherwise we transcribe the audio at 50 credits per started minute, plus a one-time media fee for each Xiaohongshu video. This is billed by actual length, so the final charge can exceed the quote. Set `transcript_budget_credits` to cap each video. Accounts that have never topped up are limited to 15 minutes per video.
-- Eligible new accounts receive `5,000 credits` (`$0.50`), no card required. The [sign-up page](https://socialbatchapi.com/console) shows which sign-in options qualify.
+- Failed items cost `0 credits`, and so do posts without comments. A keyword search that finds nothing costs one page, except on X and Kuaishou. Creator data is priced per dataset, and an answer that confirms there is no data is charged like any other.
+- Transcripts cost extra, depending on the platform.
+  - YouTube: we read the captions a video already has, for a flat fee. A video without captions has no transcript and costs nothing.
+  - TikTok, Instagram, Facebook, X, Reddit, Bilibili and Douyin: captions or a ready-made transcript add a flat fee. Without them we transcribe the audio.
+  - Threads, LinkedIn, Xiaohongshu, Kuaishou, WeChat Channels, Weibo and Zhihu: we always transcribe the audio.
+  - WeChat Official Accounts: the article text comes with the post at no extra charge.
+  - Transcribing costs 50 credits per started minute, plus a one-time media fee for each Xiaohongshu video. It is billed by actual length, so the final charge can exceed the quote. Set `transcript_budget_credits` to cap each video.
+  - Before your first top-up we transcribe audio up to 15 minutes long, and we cannot transcribe Bilibili videos without captions. Neither is charged.
+- Eligible new accounts that sign up with Google, GitHub, Gmail or QQ Mail get `5,000 credits` (`$0.50`), once per person, no card required. Other email addresses can sign up too, without the free credits.
 
 ## Errors
 
