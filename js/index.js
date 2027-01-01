@@ -5,7 +5,7 @@
 // Docs: https://socialbatchapi.com/docs   No dependencies; needs Node.js 18+ (global fetch) or a browser-like runtime.
 
 export const DEFAULT_BASE_URL = "https://socialbatchapi.com";
-export const VERSION = "0.2.3";
+export const VERSION = "0.2.4";
 export const PLATFORMS = Object.freeze([
   "tiktok",
   "instagram",

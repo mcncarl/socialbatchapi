@@ -99,7 +99,7 @@ for await (const item of sb.iterBatchItems(batch.id)) {
 }
 ```
 
-不想写代码，可以直接用网页上的[评论导出工具](https://socialbatchapi.com/zh/tools/social-media-comment-exporter)和[视频转文字工具](https://socialbatchapi.com/zh/tools/video-transcript-generator)。
+不想写代码，可以接进 Claude、豆包电脑版、WorkBuddy 这类 AI 助手，发链接、说一句话就能用。
 
 ## 接进 AI 助手
 

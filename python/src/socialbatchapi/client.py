@@ -22,7 +22,7 @@ import urllib.request
 from typing import Any, Dict, Iterator, Literal, Mapping, Optional, Sequence, Tuple, Union
 
 DEFAULT_BASE_URL = "https://socialbatchapi.com"
-_USER_AGENT = "socialbatchapi-python/0.2.3"
+_USER_AGENT = "socialbatchapi-python/0.2.4"
 _TEXT_FORMATS = ("markdown", "jsonl", "csv")
 _DONE = ("completed", "failed", "cancelled")
 
